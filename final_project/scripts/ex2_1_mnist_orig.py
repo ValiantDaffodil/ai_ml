@@ -28,14 +28,15 @@ print(train_dataset.data[0].shape)
 print(train_dataset.targets[0].shape)
 
 from torch.utils.data import TensorDataset, DataLoader
+import torch.nn.functional as F
 
 # 1. Normalize Image Data
 X_train = train_dataset.data.float() / 255.0
 X_test = test_dataset.data.float() / 255.0
 
-# 2. Integer class labels for CrossEntropyLoss
-y_train = train_dataset.targets
-y_test = test_dataset.targets
+# 2. One-hot Encoding
+y_train = F.one_hot(train_dataset.targets, num_classes=10).float()
+y_test = F.one_hot(test_dataset.targets, num_classes=10).float()
 
 # 3. Create TensorDataset
 train_data = TensorDataset(X_train, y_train)
@@ -49,7 +50,7 @@ test_loader = DataLoader(test_data, batch_size=64, shuffle=False)
 images, labels = next(iter(train_loader))
 
 print(images.shape)  # (64, 28, 28)
-print(labels.shape)  # (64,)
+print(labels.shape)  # (64, 10)
 
 # # 4. Visualize
 # plt.imshow(image.squeeze(), cmap="gray")
@@ -61,19 +62,14 @@ print(labels.shape)  # (64,)
 model = nn.Sequential(
     nn.Flatten(),
     nn.Linear(28 * 28, 512),
-    nn.ReLU(),
-    nn.Linear(512, 128),
-    nn.ReLU(),
-    nn.Linear(128, 10)
+    nn.Tanh(),
+    nn.Linear(512, 10),
+    nn.Softmax(dim=1)
 )
 
-EPOCHS = 20
-criterion = nn.CrossEntropyLoss()
+EPOCHS = 10
 optimizer = torch.optim.Adam(model.parameters(), lr=0.001)
-scheduler = torch.optim.lr_scheduler.StepLR(optimizer, step_size=5, gamma=0.5)
 for epoch in range(EPOCHS):
-    model.train()
-    current_lr = optimizer.param_groups[0]["lr"]
     total_loss = 0.0
 
     for images, labels in train_loader:
@@ -81,8 +77,11 @@ for epoch in range(EPOCHS):
         # Forward propagation
         outputs = model(images)
 
-        # Cross-Entropy between logits and integer class labels
-        loss = criterion(outputs, labels)
+        # Cross-Entropy between probabilities and One-hot labels
+        loss = -torch.sum(
+            labels * torch.log(outputs.clamp_min(1e-8)),
+            dim=1
+        ).mean()
 
         # Backpropagation
         optimizer.zero_grad()
@@ -109,13 +108,16 @@ for epoch in range(EPOCHS):
             outputs = model(images)
 
             # Cross-Entropy Loss
-            loss = criterion(outputs, labels)
+            loss = -torch.sum(
+                labels * torch.log(outputs.clamp_min(1e-8)),
+                dim=1
+            ).mean()
 
             val_loss += loss.item()
 
             # Predicted and Ground-truth Labels
             predicted = torch.argmax(outputs, dim=1)
-            ground_truth = labels
+            ground_truth = torch.argmax(labels, dim=1)
 
             correct += (predicted == ground_truth).sum().item()
             total += labels.size(0)
@@ -125,13 +127,12 @@ for epoch in range(EPOCHS):
 
     print(
         f"Epoch [{epoch+1}/{EPOCHS}] "
-        f"LR: {current_lr:.6f} | "
         f"Train Loss: {train_loss:.4f} | "
         f"Val Loss: {val_loss:.4f} | "
         f"Val Accuracy: {val_accuracy:.2f}%"
     )
 
-    scheduler.step()
+    print(f"Epoch {epoch+1}: Loss = {total_loss / len(train_loader):.4f}")
 
 
 # -------------------------
@@ -144,7 +145,7 @@ test_images, labels = next(iter(test_loader))
 with torch.no_grad():
     outputs = model(test_images)
     predicted = torch.argmax(outputs, dim=1)
-    ground_truth = labels
+    ground_truth = torch.argmax(labels, dim=1)
 
 plt.figure(figsize=(15, 5))
 
@@ -157,16 +158,10 @@ for i in range(10):
     plt.title(
         f"Predicted: {predicted[i].item()}\n"
         f"Actual: {ground_truth[i].item()}",
-        color="blue" if predicted[i] == ground_truth[i] else "red"
+        color="green" if predicted[i] == ground_truth[i] else "red"
     )
 
     plt.axis("off")
 
 plt.tight_layout()
 plt.show()
-
-
-# model_student = nn.Sequential(
-   # TODO: Build your own MLP for MNIST classification
-   # HINT: Use PyTorch documentation or an LLM
-# )
