@@ -1,5 +1,3 @@
-"""MNIST MLP with separate training, validation, and test sets."""
-
 import os
 
 os.environ['KMP_DUPLICATE_LIB_OK'] = 'TRUE'
@@ -27,10 +25,10 @@ X_test = test_dataset.data.float() / 255.0
 y_train = F.one_hot(train_dataset.targets, num_classes=10).float()
 y_test = F.one_hot(test_dataset.targets, num_classes=10).float()
 
-# 3. Split only the original training set: 48,000 train / 12,000 validation.
+# 3. Split only the original training set: 54,000 train / 6,000 validation.
 # A fixed seed makes the split reproducible. The test set stays separate.
 full_train_data = TensorDataset(X_train, y_train)
-val_size = int(len(full_train_data) * 0.2)
+val_size = int(len(full_train_data) * 0.1)
 train_size = len(full_train_data) - val_size
 train_data, val_data = random_split(
     full_train_data,
