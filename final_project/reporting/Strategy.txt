@@ -1,0 +1,27 @@
+Strategy:
+CNN is used instead of MLP for better performance in image classification.
+Validation dataset is now separate from test dataset. 10% of training data is used for validation.
+In additional experiment, EMNIST Digits dataset is used in training for more training data.
+We will see if extended dataset helps with the training.
+Device: CUDA 13.2, NVIDIA GeForce RTX 4070ti
+
+model = nn.Sequential(
+    nn.Conv2d(1, 32, kernel_size=3, padding=1),
+    nn.ReLU(),
+    nn.MaxPool2d(kernel_size=2),
+    nn.Conv2d(32, 64, kernel_size=3, padding=1),
+    nn.ReLU(),
+    nn.MaxPool2d(kernel_size=2),
+    nn.Flatten(),
+    nn.Linear(64 * 7 * 7, 128),
+    nn.ReLU(),
+    nn.Dropout(0.2),
+    nn.Linear(128, 10),
+).to(device)
+
+The model consists of 4 hidden layers, with 2 convolution layers and 2 linear layers.
+Training is ran through 15 epochs, with 0.5x learning rate decay every 5 epochs.
+Early stopping is applied, stopping the process when no significant improvement is shown for 3 epochs. patience = 3, min_delta = 0 or 0.0001. Best epoch so far is restored and tested against test set.
+
+
+

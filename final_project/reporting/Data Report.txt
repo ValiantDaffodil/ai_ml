@@ -1,0 +1,141 @@
+Baseline MLP:
+Epoch [1/10] Train Loss: 0.3056 | Val Loss: 0.1750 | Val Accuracy: 94.88%
+Epoch 1: Loss = 0.3056
+Epoch [2/10] Train Loss: 0.1463 | Val Loss: 0.1189 | Val Accuracy: 96.43%
+Epoch 2: Loss = 0.1463
+Epoch [3/10] Train Loss: 0.0954 | Val Loss: 0.1013 | Val Accuracy: 96.91%
+Epoch 3: Loss = 0.0954
+Epoch [4/10] Train Loss: 0.0668 | Val Loss: 0.0792 | Val Accuracy: 97.56%
+Epoch 4: Loss = 0.0668
+Epoch [5/10] Train Loss: 0.0485 | Val Loss: 0.0784 | Val Accuracy: 97.63%
+Epoch 5: Loss = 0.0485
+Epoch [6/10] Train Loss: 0.0365 | Val Loss: 0.0698 | Val Accuracy: 97.82%
+Epoch 6: Loss = 0.0365
+Epoch [7/10] Train Loss: 0.0253 | Val Loss: 0.0663 | Val Accuracy: 98.05%
+Epoch 7: Loss = 0.0253
+Epoch [8/10] Train Loss: 0.0189 | Val Loss: 0.0689 | Val Accuracy: 98.05%
+Epoch 8: Loss = 0.0189
+Epoch [9/10] Train Loss: 0.0153 | Val Loss: 0.0752 | Val Accuracy: 97.78%
+Epoch 9: Loss = 0.0153
+Epoch [10/10] Train Loss: 0.0092 | Val Loss: 0.0643 | Val Accuracy: 98.19%
+Epoch 10: Loss = 0.0092
+
+CNN, MNIST Training+MNIST Testing:
+Train images: 54000, Val images: 6000, Test images: 10000
+Epoch [1/15] LR: 0.001000 | Train Loss: 0.2282 | Val Loss: 0.0708 | Val Accuracy: 98.03% | Time: 4.58s
+Epoch [2/15] LR: 0.001000 | Train Loss: 0.0642 | Val Loss: 0.0602 | Val Accuracy: 98.27% | Time: 4.58s
+Epoch [3/15] LR: 0.001000 | Train Loss: 0.0468 | Val Loss: 0.0475 | Val Accuracy: 98.63% | Time: 6.43s
+Epoch [4/15] LR: 0.001000 | Train Loss: 0.0356 | Val Loss: 0.0352 | Val Accuracy: 98.93% | Time: 7.06s
+Epoch [5/15] LR: 0.001000 | Train Loss: 0.0287 | Val Loss: 0.0414 | Val Accuracy: 98.88% | Time: 7.03s
+Epoch [6/15] LR: 0.000500 | Train Loss: 0.0171 | Val Loss: 0.0334 | Val Accuracy: 98.98% | Time: 7.05s
+Epoch [7/15] LR: 0.000500 | Train Loss: 0.0132 | Val Loss: 0.0358 | Val Accuracy: 99.18% | Time: 7.32s
+Epoch [8/15] LR: 0.000500 | Train Loss: 0.0114 | Val Loss: 0.0384 | Val Accuracy: 99.07% | Time: 7.23s
+Epoch [9/15] LR: 0.000500 | Train Loss: 0.0106 | Val Loss: 0.0355 | Val Accuracy: 99.17% | Time: 7.25s
+Early stopping: no significant improvement for 3 epochs.
+Training finished after 9 epochs. Total training time: 58.54s (0.98min)
+Restored best model: Epoch 6, Val Loss: 0.0334
+MNIST Test Loss: 0.0258 | Test Accuracy: 99.18%
+
+CNN, EMNIST Digits Training+MNIST Testing:
+Train images: 216000, Val images: 24000, Test images: 10000
+Epoch [1/15] LR: 0.001000 | Train Loss: 0.0919 | Val Loss: 0.0286 | Val Accuracy: 99.16% | Time: 27.76s
+Epoch [2/15] LR: 0.001000 | Train Loss: 0.0336 | Val Loss: 0.0292 | Val Accuracy: 99.11% | Time: 33.32s
+Epoch [3/15] LR: 0.001000 | Train Loss: 0.0248 | Val Loss: 0.0207 | Val Accuracy: 99.50% | Time: 32.74s
+Epoch [4/15] LR: 0.001000 | Train Loss: 0.0195 | Val Loss: 0.0188 | Val Accuracy: 99.49% | Time: 32.10s
+Epoch [5/15] LR: 0.001000 | Train Loss: 0.0159 | Val Loss: 0.0187 | Val Accuracy: 99.51% | Time: 33.70s
+Epoch [6/15] LR: 0.000500 | Train Loss: 0.0095 | Val Loss: 0.0165 | Val Accuracy: 99.60% | Time: 33.28s
+Epoch [7/15] LR: 0.000500 | Train Loss: 0.0079 | Val Loss: 0.0174 | Val Accuracy: 99.63% | Time: 34.31s
+Epoch [8/15] LR: 0.000500 | Train Loss: 0.0065 | Val Loss: 0.0186 | Val Accuracy: 99.58% | Time: 33.71s
+Epoch [9/15] LR: 0.000500 | Train Loss: 0.0055 | Val Loss: 0.0193 | Val Accuracy: 99.59% | Time: 33.40s
+Early stopping: no significant improvement for 3 epochs.
+Training finished after 9 epochs. Total training time: 294.33s (4.91min)
+Restored best model: Epoch 6, Val Loss: 0.0165
+MNIST Test Loss: 0.0624 | Test Accuracy: 98.04%
+
+CNN, EMNIST Digits Training+MNIST Testing, no early stopping:
+Train images: 216000, Val images: 24000, Test images: 10000
+Epoch [1/15] LR: 0.001000 | Train Loss: 0.0919 | Val Loss: 0.0286 | Val Accuracy: 99.16% | Time: 27.14s
+Epoch [2/15] LR: 0.001000 | Train Loss: 0.0336 | Val Loss: 0.0292 | Val Accuracy: 99.11% | Time: 34.73s
+Epoch [3/15] LR: 0.001000 | Train Loss: 0.0248 | Val Loss: 0.0207 | Val Accuracy: 99.50% | Time: 32.52s
+Epoch [4/15] LR: 0.001000 | Train Loss: 0.0195 | Val Loss: 0.0188 | Val Accuracy: 99.49% | Time: 34.19s
+Epoch [5/15] LR: 0.001000 | Train Loss: 0.0159 | Val Loss: 0.0187 | Val Accuracy: 99.51% | Time: 34.43s
+Epoch [6/15] LR: 0.000500 | Train Loss: 0.0095 | Val Loss: 0.0165 | Val Accuracy: 99.60% | Time: 34.00s
+Epoch [7/15] LR: 0.000500 | Train Loss: 0.0079 | Val Loss: 0.0174 | Val Accuracy: 99.63% | Time: 34.91s
+Epoch [8/15] LR: 0.000500 | Train Loss: 0.0065 | Val Loss: 0.0186 | Val Accuracy: 99.58% | Time: 34.12s
+Epoch [9/15] LR: 0.000500 | Train Loss: 0.0055 | Val Loss: 0.0193 | Val Accuracy: 99.59% | Time: 32.33s
+Epoch [10/15] LR: 0.000500 | Train Loss: 0.0048 | Val Loss: 0.0213 | Val Accuracy: 99.55% | Time: 33.15s
+Epoch [11/15] LR: 0.000250 | Train Loss: 0.0029 | Val Loss: 0.0208 | Val Accuracy: 99.62% | Time: 32.38s
+Epoch [12/15] LR: 0.000250 | Train Loss: 0.0024 | Val Loss: 0.0221 | Val Accuracy: 99.61% | Time: 32.81s
+Epoch [13/15] LR: 0.000250 | Train Loss: 0.0021 | Val Loss: 0.0233 | Val Accuracy: 99.61% | Time: 32.29s
+Epoch [14/15] LR: 0.000250 | Train Loss: 0.0018 | Val Loss: 0.0233 | Val Accuracy: 99.61% | Time: 32.11s
+Epoch [15/15] LR: 0.000250 | Train Loss: 0.0018 | Val Loss: 0.0226 | Val Accuracy: 99.61% | Time: 33.12s
+Training finished after 15 epochs. Total training time: 494.23s (8.24min)
+MNIST Test Loss: 0.0697 | Test Accuracy: 98.57%
+
+CNN, MNIST&EMNIST Digits(Sampled from each datasets 1:1) Training+MNIST Testing, no early stopping:
+Train: Sampled with 1:1 ratio, from 54000 images from MNIST Train + 240000 images from EMNIST Digits Train
+Validation: 6000 images, sampled from MNIST Train set
+Test: 10000 images, using original MNIST Test set
+Epoch [1/15] LR: 0.001000 | Train Loss: 0.0869 | Val Loss: 0.0347 | Val Accuracy: 98.98% | Time: 34.82s
+Epoch [2/15] LR: 0.001000 | Train Loss: 0.0284 | Val Loss: 0.0334 | Val Accuracy: 99.18% | Time: 41.00s
+Epoch [3/15] LR: 0.001000 | Train Loss: 0.0195 | Val Loss: 0.0296 | Val Accuracy: 99.23% | Time: 43.27s
+Epoch [4/15] LR: 0.001000 | Train Loss: 0.0152 | Val Loss: 0.0323 | Val Accuracy: 99.15% | Time: 40.81s
+Epoch [5/15] LR: 0.001000 | Train Loss: 0.0134 | Val Loss: 0.0331 | Val Accuracy: 99.15% | Time: 41.54s
+Epoch [6/15] LR: 0.000500 | Train Loss: 0.0082 | Val Loss: 0.0284 | Val Accuracy: 99.35% | Time: 41.87s
+Epoch [7/15] LR: 0.000500 | Train Loss: 0.0067 | Val Loss: 0.0276 | Val Accuracy: 99.35% | Time: 41.77s
+Epoch [8/15] LR: 0.000500 | Train Loss: 0.0055 | Val Loss: 0.0272 | Val Accuracy: 99.40% | Time: 41.28s
+Epoch [9/15] LR: 0.000500 | Train Loss: 0.0053 | Val Loss: 0.0278 | Val Accuracy: 99.47% | Time: 41.50s
+Epoch [10/15] LR: 0.000500 | Train Loss: 0.0048 | Val Loss: 0.0288 | Val Accuracy: 99.43% | Time: 41.81s
+Epoch [11/15] LR: 0.000250 | Train Loss: 0.0034 | Val Loss: 0.0326 | Val Accuracy: 99.30% | Time: 41.40s
+Epoch [12/15] LR: 0.000250 | Train Loss: 0.0032 | Val Loss: 0.0292 | Val Accuracy: 99.40% | Time: 40.50s
+Epoch [13/15] LR: 0.000250 | Train Loss: 0.0028 | Val Loss: 0.0300 | Val Accuracy: 99.35% | Time: 40.27s
+Epoch [14/15] LR: 0.000250 | Train Loss: 0.0025 | Val Loss: 0.0308 | Val Accuracy: 99.42% | Time: 40.46s
+Epoch [15/15] LR: 0.000250 | Train Loss: 0.0023 | Val Loss: 0.0299 | Val Accuracy: 99.37% | Time: 40.95s
+Training finished after 15 epochs. Total training time: 613.25s (10.22min)
+MNIST Test Loss: 0.0190 | Test Accuracy: 99.53%
+
+CNN, MNIST&EMNIST Digits(Sampled from each datasets 1:1) Training+MNIST Testing, min delta=0:
+Train: Sampled from 54000 images from MNIST Train + 240000 images from EMNIST Digits Train
+Validation: 6000 images, sampled from MNIST Train set
+Test: 10000 images, using original MNIST Test set
+Available train images: MNIST=54000, EMNIST Digits=240000 | MNIST validation=6000, MNIST test=10000
+Samples per epoch: 294000 | Expected MNIST:EMNIST ratio = 1:1 (with replacement)
+Early stopping: patience=3, min_delta=0.0
+Epoch [1/15] LR: 0.001000 | Train Loss: 0.0869 | Val Loss: 0.0347 | Val Accuracy: 98.98% | Time: 35.13s
+Epoch [2/15] LR: 0.001000 | Train Loss: 0.0284 | Val Loss: 0.0334 | Val Accuracy: 99.18% | Time: 40.71s
+Epoch [3/15] LR: 0.001000 | Train Loss: 0.0195 | Val Loss: 0.0296 | Val Accuracy: 99.23% | Time: 40.47s
+Epoch [4/15] LR: 0.001000 | Train Loss: 0.0152 | Val Loss: 0.0323 | Val Accuracy: 99.15% | Time: 47.64s
+Epoch [5/15] LR: 0.001000 | Train Loss: 0.0134 | Val Loss: 0.0331 | Val Accuracy: 99.15% | Time: 42.32s
+Epoch [6/15] LR: 0.000500 | Train Loss: 0.0082 | Val Loss: 0.0284 | Val Accuracy: 99.35% | Time: 38.98s
+Epoch [7/15] LR: 0.000500 | Train Loss: 0.0067 | Val Loss: 0.0276 | Val Accuracy: 99.35% | Time: 35.10s
+Epoch [8/15] LR: 0.000500 | Train Loss: 0.0055 | Val Loss: 0.0272 | Val Accuracy: 99.40% | Time: 38.98s
+Epoch [9/15] LR: 0.000500 | Train Loss: 0.0053 | Val Loss: 0.0278 | Val Accuracy: 99.47% | Time: 35.56s
+Epoch [10/15] LR: 0.000500 | Train Loss: 0.0048 | Val Loss: 0.0288 | Val Accuracy: 99.43% | Time: 39.70s
+Epoch [11/15] LR: 0.000250 | Train Loss: 0.0034 | Val Loss: 0.0326 | Val Accuracy: 99.30% | Time: 40.45s
+Early stopping: no improvement > 0.0 for 3 epochs.
+Training finished after 11 epochs. Total training time: 435.05s (7.25min)
+Restored best model: Epoch 8, Val Loss: 0.027207
+MNIST Test Loss: 0.0173 | Test Accuracy: 99.55%
+
+CNN, MNIST&EMNIST Digits(Sampled from each datasets 1:1) Training+MNIST Testing, min delta=0.0001:
+Train: Sampled from 54000 images from MNIST Train + 240000 images from EMNIST Digits Train
+Validation: 6000 images, sampled from MNIST Train set
+Test: 10000 images, using original MNIST Test set
+Available train images: MNIST=54000, EMNIST Digits=240000 | MNIST validation=6000, MNIST test=10000
+Samples per epoch: 294000 | Expected MNIST:EMNIST ratio = 1:1 (with replacement)
+Early stopping: patience=3, min_delta=0.0001
+Epoch [1/15] LR: 0.001000 | Train Loss: 0.0869 | Val Loss: 0.0347 | Val Accuracy: 98.98% | Time: 35.21s
+Epoch [2/15] LR: 0.001000 | Train Loss: 0.0284 | Val Loss: 0.0334 | Val Accuracy: 99.18% | Time: 42.14s
+Epoch [3/15] LR: 0.001000 | Train Loss: 0.0195 | Val Loss: 0.0296 | Val Accuracy: 99.23% | Time: 40.93s
+Epoch [4/15] LR: 0.001000 | Train Loss: 0.0152 | Val Loss: 0.0323 | Val Accuracy: 99.15% | Time: 40.89s
+Epoch [5/15] LR: 0.001000 | Train Loss: 0.0134 | Val Loss: 0.0331 | Val Accuracy: 99.15% | Time: 40.66s
+Epoch [6/15] LR: 0.000500 | Train Loss: 0.0082 | Val Loss: 0.0284 | Val Accuracy: 99.35% | Time: 41.41s
+Epoch [7/15] LR: 0.000500 | Train Loss: 0.0067 | Val Loss: 0.0276 | Val Accuracy: 99.35% | Time: 40.80s
+Epoch [8/15] LR: 0.000500 | Train Loss: 0.0055 | Val Loss: 0.0272 | Val Accuracy: 99.40% | Time: 40.24s
+Epoch [9/15] LR: 0.000500 | Train Loss: 0.0053 | Val Loss: 0.0278 | Val Accuracy: 99.47% | Time: 41.20s
+Epoch [10/15] LR: 0.000500 | Train Loss: 0.0048 | Val Loss: 0.0288 | Val Accuracy: 99.43% | Time: 41.41s
+Epoch [11/15] LR: 0.000250 | Train Loss: 0.0034 | Val Loss: 0.0326 | Val Accuracy: 99.30% | Time: 41.47s
+Early stopping: no improvement > 0.0001 for 3 epochs.
+Training finished after 11 epochs. Total training time: 446.38s (7.44min)
+Restored best model: Epoch 8, Val Loss: 0.027207
+MNIST Test Loss: 0.0173 | Test Accuracy: 99.55%
