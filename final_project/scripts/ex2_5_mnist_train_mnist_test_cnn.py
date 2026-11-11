@@ -1,4 +1,7 @@
 """Train/validate on MNIST and evaluate on the original MNIST test set."""
+import os
+
+os.environ['KMP_DUPLICATE_LIB_OK'] = 'TRUE'
 
 from time import perf_counter
 
@@ -63,7 +66,7 @@ def main():
     )
     epochs = 15
     patience = 3
-    min_delta = 0.0001
+    min_delta = 0
     best_val_loss = float("inf")
     best_epoch = 0
     best_model_state = None

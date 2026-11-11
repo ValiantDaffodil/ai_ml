@@ -62,7 +62,7 @@ def main():
 
         train_loss = total_loss / len(train_dataset)
 
-        # Evaluate on the test set, as in ex2_mnist.py.
+        # Evaluate on the test set, as in ex2_2_mnist.py.
         model.eval()
         test_loss = 0.0
         correct = 0
