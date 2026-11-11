@@ -1,4 +1,3 @@
-"""Train on a balanced MNIST/EMNIST Digits mixture; validate and test on MNIST."""
 import os
 
 os.environ['KMP_DUPLICATE_LIB_OK'] = 'TRUE'
