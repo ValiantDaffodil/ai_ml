@@ -1,52 +1,15 @@
-
+﻿
 from pathlib import Path
 import json
-import pandas as pd
+from pose_data import SEQ_LENGTH, STRIDE, load_pose, create_sequences
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
 INPUT_DIR = ROOT / "data" / "raw_keypoints"
 OUTPUT_DIR = ROOT / "data" / "dataset"
 
-SEQ_LENGTH = 30
-STRIDE = 15
 VAL_RATIO = 0.2
 SEED = 42
-
-OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-
-def load_raw_keypoints(npz_path):
-    """Load BlazePose raw data (T,33,3)."""
-    data = np.load(npz_path, allow_pickle=True)["data"]
-    df = pd.DataFrame(data, columns=["frame","landmark","x","y","z","visibility"])
-
-    pts_seq = []
-
-    for f, group in df.groupby("frame"):
-        group = group.sort_values("landmark")
-        pts = group[["x","y","z"]].values  # (33,3)
-        pts_seq.append(pts)
-
-    return np.array(pts_seq)   # (T,33,3)
-
-def create_sequences(motion):
-    """
-    motion: (T, 33, 3)
-    return: (N, SEQ_LENGTH, 99)
-    """
-    if motion.ndim != 3 or motion.shape[1:] != (33, 3):
-        raise ValueError(f"Invalid motion shape: {motion.shape}")
-
-    if not np.isfinite(motion).all():
-        raise ValueError("Motion contains NaN or Inf")
-
-    sequences = []
-
-    for start in range(0, len(motion) - SEQ_LENGTH + 1, STRIDE):
-        clip = motion[start:start + SEQ_LENGTH]
-        sequences.append(clip.reshape(SEQ_LENGTH, 99))
-
-    return sequences
 
 
 def split_video_paths(paths, rng):
@@ -83,9 +46,12 @@ def build_dataset():
         for i, class_dir in enumerate(class_dirs)
     }
 
-    X_train, y_train = [], []
-    X_val, y_val = [], []
+    x_train, y_train = [], []
+    x_val, y_val = [], []
 
+    dataset_fps = None
+    if len(class_dirs) < 2:
+        raise ValueError("Action classification needs at least two class folders")
     for class_dir in class_dirs:
         label = labels[class_dir.name]
         # paths = sorted(class_dir.glob("*.npy"))
@@ -102,45 +68,56 @@ def build_dataset():
             ("val", val_paths),
         ]:
             for path in selected_paths:
-                motion = load_raw_keypoints(path)
-                sequences = create_sequences(motion)
+                motion, frame_ids, _, fps = load_pose(path)
+                if dataset_fps is None:
+                    dataset_fps = fps
+                elif not np.isclose(fps, dataset_fps, atol=0.1):
+                    raise ValueError(f"Mixed FPS: {path} has {fps}, expected {dataset_fps}. Resample source videos first.")
+                sequences = create_sequences(motion, frame_ids)
 
-                if not sequences:
+                if len(sequences) == 0:
                     print(f"  Skipped (too short): {path.name}")
                     continue
 
                 if split == "train":
-                    X_train.extend(sequences)
+                    x_train.extend(sequences)
                     y_train.extend([label] * len(sequences))
                 else:
-                    X_val.extend(sequences)
+                    x_val.extend(sequences)
                     y_val.extend([label] * len(sequences))
 
-    if not X_train or not X_val:
+    if not x_train or not x_val:
         raise RuntimeError(
             "No valid training or validation sequences were created."
         )
 
-    X_train = np.asarray(X_train, dtype=np.float32)
-    X_val = np.asarray(X_val, dtype=np.float32)
+    if set(y_train) != set(labels.values()) or set(y_val) != set(labels.values()):
+        raise ValueError("Every class needs a continuous 30-frame sequence in both splits")
+
+    x_train = np.asarray(x_train, dtype=np.float32)
+    x_val = np.asarray(x_val, dtype=np.float32)
     y_train = np.asarray(y_train, dtype=np.int64)
     y_val = np.asarray(y_val, dtype=np.int64)
 
-    np.save(OUTPUT_DIR / "X_train.npy", X_train)
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    np.save(OUTPUT_DIR / "x_train.npy", x_train)
     np.save(OUTPUT_DIR / "y_train.npy", y_train)
-    np.save(OUTPUT_DIR / "X_val.npy", X_val)
+    np.save(OUTPUT_DIR / "x_val.npy", x_val)
     np.save(OUTPUT_DIR / "y_val.npy", y_val)
 
+    with open(OUTPUT_DIR / "metadata.json", "w", encoding="utf-8") as f:
+        json.dump({"fps": dataset_fps, "seq_length": SEQ_LENGTH, "stride": STRIDE}, f)
     with open(OUTPUT_DIR / "labels.json", "w", encoding="utf-8") as f:
         json.dump(labels, f, indent=2, ensure_ascii=False)
 
     print("\nDataset created successfully!")
-    print("X_train:", X_train.shape)
+    print("x_train:", x_train.shape)
     print("y_train:", y_train.shape)
-    print("X_val:  ", X_val.shape)
+    print("x_val:  ", x_val.shape)
     print("y_val:  ", y_val.shape)
     print("Labels: ", labels)
 
 
 if __name__ == "__main__":
     build_dataset()
+

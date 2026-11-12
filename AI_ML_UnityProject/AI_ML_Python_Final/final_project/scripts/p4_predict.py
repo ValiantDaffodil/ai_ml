@@ -1,4 +1,4 @@
-
+﻿
 from pathlib import Path
 import sys
 import json
@@ -6,14 +6,14 @@ import json
 import numpy as np
 import pandas as pd
 import torch
-import os
+import argparse
 
 ROOT = Path(__file__).resolve().parent.parent
 
 # 프로젝트 루트와 scripts 폴더 등록
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
-from utils.viser_test import PoseViser
+from pose_data import load_pose, create_sequences
 from importlib import import_module
 
 # Import the same model used during training
@@ -29,43 +29,7 @@ SEQ_LENGTH = 30
 STRIDE = 15
 
 
-def load_raw_keypoints(npz_path):
-    """Load MediaPipe keypoints: (T, 33, 3)."""
-
-    data = np.load(npz_path, allow_pickle=True)["data"]
-
-    df = pd.DataFrame(
-        data,
-        columns=["frame", "landmark", "x", "y", "z", "visibility"]
-    )
-
-    frames = []
-
-    for _, group in df.groupby("frame"):
-        group = group.sort_values("landmark")
-        points = group[["x", "y", "z"]].to_numpy(dtype=np.float32)
-
-        if points.shape == (33, 3):
-            frames.append(points)
-
-    return np.asarray(frames, dtype=np.float32)
-
-
-def create_sequences(motion):
-    """Convert (T, 33, 3) to (N, 30, 99)."""
-
-    sequences = []
-
-    for start in range(0, len(motion) - SEQ_LENGTH + 1, STRIDE):
-        clip = motion[start:start + SEQ_LENGTH]
-        sequences.append(clip.reshape(SEQ_LENGTH, 99))
-
-    if not sequences:
-        raise ValueError("Video is shorter than 30 detected frames.")
-
-    return np.asarray(sequences, dtype=np.float32)
-
-def export_unity_csv(motion, output_path):
+def export_unity_csv(motion, output_path, frame_ids=None, visibility=None):
     """
     motion: (T, 33, 3)
     output: Unity-compatible CSV
@@ -77,7 +41,8 @@ def export_unity_csv(motion, output_path):
     for t in range(T):
         for b in range(n_bones):
             x, y, z = motion[t, b]
-            rows.append([t, b, x, y, z, 1.0])
+            rows.append([t if frame_ids is None else frame_ids[t], b, x, y, z,
+                         1.0 if visibility is None else visibility[t, b]])
 
     df = pd.DataFrame(
         rows,
@@ -93,6 +58,11 @@ def export_unity_csv(motion, output_path):
     print(f"Unity CSV saved: {output_path}")
 
 def main():
+    parser = argparse.ArgumentParser(description="Predict action from pose NPZ")
+    parser.add_argument("--input", type=Path, default=INPUT_PATH)
+    parser.add_argument("--no-vis", action="store_true", help="Predict/export without starting viewer")
+    args = parser.parse_args()
+    input_path = args.input
     device = torch.device(
         "cuda" if torch.cuda.is_available() else "cpu"
     )
@@ -104,15 +74,27 @@ def main():
     id_to_label = {v: k for k, v in labels.items()}
 
     # Load trained model
+    checkpoint = torch.load(MODEL_PATH, map_location=device, weights_only=True)
+    if "state_dict" in checkpoint:
+        if checkpoint["labels"] != labels:
+            raise ValueError("Checkpoint labels differ from dataset; retrain or restore matching labels.json")
+        metadata = checkpoint.get("metadata", {})
+        state_dict = checkpoint["state_dict"]
+    else:
+        metadata, state_dict = {}, checkpoint
     model = ActionMLP(num_classes=len(labels)).to(device)
     model.load_state_dict(
-        torch.load(MODEL_PATH, map_location=device, weights_only=True)
+        state_dict
     )
     model.eval()
 
     # Load and prepare input
-    motion = load_raw_keypoints(INPUT_PATH)
-    sequences = create_sequences(motion)
+    motion, frame_ids, visibility, fps = load_pose(input_path)
+    if "fps" in metadata and not np.isclose(fps, metadata["fps"], atol=0.1):
+        raise ValueError(f"Input FPS {fps} differs from training FPS {metadata['fps']}")
+    sequences = create_sequences(motion, frame_ids)
+    if len(sequences) == 0:
+        raise ValueError("No continuous 30-frame pose sequence found")
 
     X = torch.from_numpy(sequences).to(device)
 
@@ -124,10 +106,10 @@ def main():
     # Average probabilities across all windows
     avg_probabilities = probabilities.mean(dim=0)
 
-    predicted_id = avg_probabilities.argmax().item()
+    predicted_id = int(avg_probabilities.argmax().item())
     predicted_label = id_to_label[predicted_id]
 
-    print(f"\nInput: {INPUT_PATH.name}")
+    print(f"\nInput: {input_path.name}")
     print(f"Frames: {len(motion)}")
     print(f"Sequences: {len(sequences)}")
 
@@ -141,12 +123,18 @@ def main():
     # Export keypoints for Unity
     OUTPUT_PATH = (
         ROOT / "data" / "output" /
-        f"{INPUT_PATH.stem}_{predicted_label}.csv"
+        f"{input_path.stem}_{predicted_label}.csv"
     )
 
-    export_unity_csv(motion, OUTPUT_PATH)
+    export_unity_csv(motion, OUTPUT_PATH, frame_ids, visibility)
 
-    vis = PoseViser(fps=30)
+    if args.no_vis:
+        return
+    from utils.viser_test import PoseViser
+    # Insert blanks for missed frames so playback retains the source timeline.
+    timeline = np.full((int(frame_ids[-1]) + 1, 33, 3), np.nan, dtype=np.float32)
+    timeline[frame_ids] = motion
+    vis = PoseViser(fps=fps)
 
     vis.server.gui.add_text(
         "Predicted Action",
@@ -160,8 +148,9 @@ def main():
         disabled=True
     )
 
-    vis.play_sequence(motion)
+    vis.play_sequence(timeline)
 
 
 if __name__ == "__main__":
     main()
+

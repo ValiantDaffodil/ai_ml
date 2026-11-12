@@ -1,6 +1,7 @@
-
+﻿
 from pathlib import Path
 
+import json
 import numpy as np
 import torch
 import torch.nn as nn
@@ -9,7 +10,7 @@ from torch.utils.data import TensorDataset, DataLoader
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data" / "dataset"
 MODEL_DIR = ROOT / "checkpoints"
-MODEL_DIR.mkdir(parents=True, exist_ok=True)
+
 
 BATCH_SIZE = 16
 EPOCHS = 30
@@ -64,7 +65,21 @@ def main():
     )
 
     # Create MLP model
-    model = ActionMLP().to(device)
+    with open(DATA_DIR / "labels.json", encoding="utf-8") as f:
+        labels = json.load(f)
+    if len(labels) < 2 or sorted(labels.values()) != list(range(len(labels))):
+        raise ValueError("Need at least two classes with contiguous label IDs")
+    for X, y in ((X_train, y_train), (X_val, y_val)):
+        if X.ndim != 3 or X.shape[1:] != (30, 99) or not len(X) or not np.isfinite(X).all():
+            raise ValueError("Expected nonempty, finite (N, 30, 99) inputs")
+        if y.shape != (len(X),) or not np.issubdtype(y.dtype, np.integer) or not np.isin(y, list(labels.values())).all():
+            raise ValueError("Invalid labels")
+        if set(y.tolist()) != set(labels.values()):
+            raise ValueError("Every class needs valid sequences in both splits")
+    metadata_path = DATA_DIR / "metadata.json"
+    metadata = json.loads(metadata_path.read_text(encoding="utf-8")) if metadata_path.exists() else {}
+    MODEL_DIR.mkdir(parents=True, exist_ok=True)
+    model = ActionMLP(num_classes=len(labels)).to(device)
 
     criterion = nn.CrossEntropyLoss()
     optimizer = torch.optim.Adam(
@@ -132,7 +147,7 @@ def main():
             best_val_acc = val_acc
 
             torch.save(
-                model.state_dict(),
+                {"state_dict": model.state_dict(), "labels": labels, "metadata": metadata},
                 MODEL_DIR / "best_mlp.pth"
             )
 
@@ -142,3 +157,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
