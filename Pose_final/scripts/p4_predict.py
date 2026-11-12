@@ -31,14 +31,14 @@ STRIDE = 15
 
 def export_unity_csv(motion, output_path, frame_ids=None, visibility=None):
     """
-    motion: (T, 33, 3)
+    motion: (t_mp, 33, 3)
     output: Unity-compatible CSV
     """
     rows = []
 
-    T, n_bones, _ = motion.shape
+    t_mp, n_bones, _ = motion.shape
 
-    for t in range(T):
+    for t in range(t_mp):
         for b in range(n_bones):
             x, y, z = motion[t, b]
             rows.append([t if frame_ids is None else frame_ids[t], b, x, y, z,
@@ -96,11 +96,11 @@ def main():
     if len(sequences) == 0:
         raise ValueError("No continuous 30-frame pose sequence found")
 
-    X = torch.from_numpy(sequences).to(device)
+    x_pre = torch.from_numpy(sequences).to(device)
 
     # Predict
     with torch.no_grad():
-        logits = model(X)
+        logits = model(x_pre)
         probabilities = torch.softmax(logits, dim=1)
 
     # Average probabilities across all windows
@@ -121,12 +121,12 @@ def main():
 
 
     # Export keypoints for Unity
-    OUTPUT_PATH = (
+    output_path = (
         ROOT / "data" / "output" /
         f"{input_path.stem}_{predicted_label}.csv"
     )
 
-    export_unity_csv(motion, OUTPUT_PATH, frame_ids, visibility)
+    export_unity_csv(motion, output_path, frame_ids, visibility)
 
     if args.no_vis:
         return

@@ -43,17 +43,17 @@ def main():
     print("Device:", device)
 
     # Load dataset
-    X_train = np.load(DATA_DIR / "X_train.npy")
+    x_train = np.load(DATA_DIR / "x_train.npy")
     y_train = np.load(DATA_DIR / "y_train.npy")
-    X_val = np.load(DATA_DIR / "X_val.npy")
+    x_val = np.load(DATA_DIR / "x_val.npy")
     y_val = np.load(DATA_DIR / "y_val.npy")
 
     train_dataset = TensorDataset(
-        torch.tensor(X_train, dtype=torch.float32),
+        torch.tensor(x_train, dtype=torch.float32),
         torch.tensor(y_train, dtype=torch.long)
     )
     val_dataset = TensorDataset(
-        torch.tensor(X_val, dtype=torch.float32),
+        torch.tensor(x_val, dtype=torch.float32),
         torch.tensor(y_val, dtype=torch.long)
     )
 
@@ -69,12 +69,12 @@ def main():
         labels = json.load(f)
     if len(labels) < 2 or sorted(labels.values()) != list(range(len(labels))):
         raise ValueError("Need at least two classes with contiguous label IDs")
-    for X, y in ((X_train, y_train), (X_val, y_val)):
-        if X.ndim != 3 or X.shape[1:] != (30, 99) or not len(X) or not np.isfinite(X).all():
+    for x_tl, y_tl in ((x_train, y_train), (x_val, y_val)):
+        if x_tl.ndim != 3 or x_tl.shape[1:] != (30, 99) or not len(x_tl) or not np.isfinite(x_tl).all():
             raise ValueError("Expected nonempty, finite (N, 30, 99) inputs")
-        if y.shape != (len(X),) or not np.issubdtype(y.dtype, np.integer) or not np.isin(y, list(labels.values())).all():
+        if y_tl.shape != (len(x_tl),) or not np.issubdtype(y_tl.dtype, np.integer) or not np.isin(y_tl, list(labels.values())).all():
             raise ValueError("Invalid labels")
-        if set(y.tolist()) != set(labels.values()):
+        if set(y_tl.tolist()) != set(labels.values()):
             raise ValueError("Every class needs valid sequences in both splits")
     metadata_path = DATA_DIR / "metadata.json"
     metadata = json.loads(metadata_path.read_text(encoding="utf-8")) if metadata_path.exists() else {}
@@ -96,20 +96,20 @@ def main():
         train_loss = 0.0
         train_correct = 0
 
-        for X, y in train_loader:
-            X, y = X.to(device), y.to(device)
+        for x_tl, y_tl in train_loader:
+            x_tl, y_tl = x_tl.to(device), y_tl.to(device)
 
             optimizer.zero_grad()
 
-            logits = model(X)
-            loss = criterion(logits, y)
+            logits = model(x_tl)
+            loss = criterion(logits, y_tl)
 
             loss.backward()
             optimizer.step()
 
-            train_loss += loss.item() * len(y)
+            train_loss += loss.item() * len(y_tl)
             train_correct += (
-                logits.argmax(dim=1) == y
+                    logits.argmax(dim=1) == y_tl
             ).sum().item()
 
         # Validation
@@ -118,15 +118,15 @@ def main():
         val_correct = 0
 
         with torch.no_grad():
-            for X, y in val_loader:
-                X, y = X.to(device), y.to(device)
+            for x_tl, y_tl in val_loader:
+                x_tl, y_tl = x_tl.to(device), y_tl.to(device)
 
-                logits = model(X)
-                loss = criterion(logits, y)
+                logits = model(x_tl)
+                loss = criterion(logits, y_tl)
 
-                val_loss += loss.item() * len(y)
+                val_loss += loss.item() * len(y_tl)
                 val_correct += (
-                    logits.argmax(dim=1) == y
+                        logits.argmax(dim=1) == y_tl
                 ).sum().item()
 
         train_loss /= len(train_dataset)
