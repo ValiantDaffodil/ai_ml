@@ -66,8 +66,10 @@ def extract_3d_keypoints(video_path, dir_path=RAW_KEYPOINT_DIR, name="Data", mod
             raise ValueError("Video has no valid FPS")
         if not np.isclose(fps, 30, atol=0.1):
             warnings.warn(f"Source FPS is {fps:g}. Use consistent FPS for training/test videos.")
+        # Python handles Unicode paths; avoid MediaPipe's native Windows file loader.
+        model_data = ensure_model(model_path).read_bytes()
         options = mp.tasks.vision.PoseLandmarkerOptions(
-            base_options=mp.tasks.BaseOptions(model_asset_path=str(ensure_model(model_path))),
+            base_options=mp.tasks.BaseOptions(model_asset_buffer=model_data),
             running_mode=mp.tasks.vision.RunningMode.VIDEO,
             num_poses=1,
             min_pose_detection_confidence=0.5,

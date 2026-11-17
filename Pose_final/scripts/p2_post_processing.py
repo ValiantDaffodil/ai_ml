@@ -1,7 +1,6 @@
-import os
+import argparse
 import numpy as np
 import pandas as pd
-from glob import glob
 import sys
 from pathlib import Path
 
@@ -9,27 +8,14 @@ ROOT = Path(__file__).resolve().parent.parent
 
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
-from utils.viser_test import PoseViser
+from pose_data import load_pose
 
 RAW_KEYPOINTS_DIR = ROOT / "data" / "raw_keypoints"
 OUT_DIR = ROOT / "data" / "processed"
 
-os.makedirs(OUT_DIR, exist_ok=True)
-
-
 def load_raw_keypoints(npz_path):
     """Load BlazePose raw data (T,33,3)."""
-    data = np.load(npz_path, allow_pickle=True)["data"]
-    df = pd.DataFrame(data, columns=["frame","landmark","x","y","z","visibility"])
-
-    pts_seq = []
-
-    for f, group in df.groupby("frame"):
-        group = group.sort_values("landmark")
-        pts = group[["x","y","z"]].values  # (33,3)
-        pts_seq.append(pts)
-
-    return np.array(pts_seq)   # (T,33,3)
+    return load_pose(npz_path)[0]
 
 
 def create_height_corrected_target(raw_seq):
@@ -58,7 +44,7 @@ def create_height_corrected_target(raw_seq):
 
     return seq
 
-def export_unity_csv(motion, output_path: str | Path):
+def export_unity_csv(motion, output_path: str | Path, frame_ids=None, visibility=None):
     """
     motion: (T, 33, 3)
     Export Unity-compatible CSV.
@@ -74,12 +60,12 @@ def export_unity_csv(motion, output_path: str | Path):
             x, y, z = motion[t, landmark]
 
             rows.append([
-                t,
+                t if frame_ids is None else frame_ids[t],
                 landmark,
                 float(x),
                 float(y),
                 float(z),
-                1.0
+                1.0 if visibility is None else visibility[t, landmark]
             ])
 
     df = pd.DataFrame(
@@ -109,17 +95,29 @@ def export_unity_csv(motion, output_path: str | Path):
     print(f"Total rows: {len(df)}")
 
 def main():
-    paths = glob(f"{RAW_KEYPOINTS_DIR}/*.npz")
+    parser = argparse.ArgumentParser(description="Correct pose ground height and export NPY/CSV")
+    parser.add_argument("--input-dir", type=Path, default=RAW_KEYPOINTS_DIR)
+    parser.add_argument("--output-dir", type=Path, default=OUT_DIR)
+    parser.add_argument("--vis", action="store_true", help="Preview the last processed sequence")
+    args = parser.parse_args()
+    if not args.input_dir.is_dir():
+        raise FileNotFoundError(f"Raw keypoint directory not found: {args.input_dir}")
+    paths = sorted(args.input_dir.rglob("*.npz"))
     print(f"Found {len(paths)} raw keypoint files")
+    if not paths:
+        raise ValueError(f"No pose NPZ files found: {args.input_dir}")
 
+    preview = None
     for path in paths:
-        base = os.path.basename(path).replace(".npz", "")
+        base = path.stem
+        output_dir = args.output_dir / path.relative_to(args.input_dir).parent
+        output_dir.mkdir(parents=True, exist_ok=True)
 
         # -------------------------------
         # 1) Load raw BlazePose sequence
         # -------------------------------
-        raw_seq = load_raw_keypoints(path)      # (T,33,3)
-        raw_out_path = os.path.join(OUT_DIR, f"{base}_raw.npy")
+        raw_seq, frame_ids, visibility, fps = load_pose(path)
+        raw_out_path = output_dir / f"{base}_raw.npy"
         np.save(raw_out_path, raw_seq)
         print(f"Saved raw → {raw_out_path}")
 
@@ -127,23 +125,24 @@ def main():
         # 2) Create height-corrected target (GT)
         # ---------------------------------------
         target_seq = create_height_corrected_target(raw_seq)
-        target_out_path = os.path.join(OUT_DIR, f"{base}_target.npy")
+        target_out_path = output_dir / f"{base}_target.npy"
         np.save(target_out_path, target_seq)
         print(f"Saved target → {target_out_path}")
 
-        output_path = (
-                os.path.join(OUT_DIR,
-                f"{base}_target.csv")
-            )
-        export_unity_csv(target_seq, output_path)
+        output_path = output_dir / f"{base}_target.csv"
+        export_unity_csv(target_seq, output_path, frame_ids, visibility)
+        if args.vis:
+            preview = (target_seq, frame_ids, fps)
 
     print("\nDone processing all keypoint files.")
 
-    # IF you want to visualize the output
-    vis = PoseViser(fps=30)
-    raw = np.load("./data/processed/AWESOME_FOREHAND_TECHNIQUE_FROM_TAKUYA_KOMURA_#tennis_#shorts_target.npy")
-    print(raw.shape)
-    vis.play_sequence(raw)
+    if preview is not None:
+        from utils.viser_test import PoseViser
+        target_seq, frame_ids, fps = preview
+        timeline = np.full((int(frame_ids[-1]) + 1, 33, 3), np.nan, dtype=np.float32)
+        timeline[frame_ids] = target_seq
+        vis = PoseViser(fps=fps)
+        vis.play_sequence(timeline)
 
 
 if __name__ == "__main__":

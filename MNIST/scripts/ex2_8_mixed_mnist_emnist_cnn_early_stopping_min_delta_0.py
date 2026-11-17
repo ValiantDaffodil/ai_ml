@@ -3,6 +3,7 @@ import os
 os.environ['KMP_DUPLICATE_LIB_OK'] = 'TRUE'
 
 from time import perf_counter
+from pathlib import Path
 
 import torch
 import torch.nn as nn
@@ -16,6 +17,69 @@ import matplotlib.pyplot as plt
 def correct_emnist_orientation(image):
     # EMNIST stores images with the height and width axes swapped.
     return image.transpose(1, 2).contiguous()
+
+
+def show_handwriting_predictions(model, device):
+    # The supplied sheet is split into three MNIST-style PNGs per digit.
+    handwriting_dir = Path(__file__).resolve().parents[2] / "data" / "handwriting"
+    handwriting_dataset = datasets.ImageFolder(
+        root=str(handwriting_dir),
+        transform=transforms.Compose([
+            transforms.Grayscale(num_output_channels=1),
+            transforms.ToTensor(),
+        ]),
+    )
+    handwriting_loader = DataLoader(
+        handwriting_dataset, batch_size=30, shuffle=False
+    )
+    model.eval()
+    all_images, all_labels, all_predictions = [], [], []
+    with torch.no_grad():
+        for images, class_indices in handwriting_loader:
+            # Folder names are the actual digits, independent of class indices.
+            labels = torch.tensor([
+                int(handwriting_dataset.classes[index])
+                for index in class_indices.tolist()
+            ])
+            predicted = model(images.to(device)).argmax(dim=1).cpu()
+            all_images.append(images)
+            all_labels.append(labels)
+            all_predictions.append(predicted)
+
+    images = torch.cat(all_images)
+    labels = torch.cat(all_labels)
+    predicted = torch.cat(all_predictions)
+    correct_count = (predicted == labels).sum().item()
+    accuracy = 100 * correct_count / len(labels)
+    print(
+        f"Handwriting Accuracy: {accuracy:.2f}% "
+        f"({correct_count}/{len(labels)})"
+    )
+
+    # Each column shows one actual digit; its three samples run down the rows.
+    sample_counts: list[int] = [
+        handwriting_dataset.targets.count(index)
+        for index in range(len(handwriting_dataset.classes))
+    ]
+    rows = max(sample_counts)
+    fig, axes = plt.subplots(
+        rows, len(handwriting_dataset.classes),
+        figsize=(20, 3 * rows), squeeze=False,
+    )
+    for axis in axes.flat:
+        axis.axis("off")
+    for column, digit in enumerate(handwriting_dataset.classes):
+        indices = (labels == int(digit)).nonzero(as_tuple=True)[0].tolist()
+        for row, index in enumerate(indices):
+            axis = axes[row, column]
+            axis.imshow(images[index].squeeze(0), cmap="gray", vmin=0, vmax=1)
+            axis.set_title(
+                f"Predicted: {predicted[index].item()}\n"
+                f"Actual: {labels[index].item()}",
+                color="blue" if predicted[index] == labels[index] else "red",
+            )
+    fig.suptitle(f"Handwriting | Accuracy: {accuracy:.2f}% ({correct_count}/{len(labels)})")
+    fig.tight_layout()
 
 
 def main():
@@ -266,6 +330,7 @@ def main():
         plt.axis("off")
 
     plt.tight_layout()
+    show_handwriting_predictions(model, device)
     plt.show()
 
 

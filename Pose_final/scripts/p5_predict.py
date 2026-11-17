@@ -14,10 +14,9 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 from pose_data import load_pose, create_sequences
-from importlib import import_module
 
 # Import the same model used during training
-ActionMLP = import_module("p3_train_mlp").ActionMLP
+from p4_train_mlp import ActionMLP
 
 MODEL_PATH = ROOT / "checkpoints" / "best_mlp.pth"
 LABEL_PATH = ROOT / "data" / "dataset" / "labels.json"

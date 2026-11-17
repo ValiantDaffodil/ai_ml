@@ -171,9 +171,3 @@ for i in range(10):
 
 plt.tight_layout()
 plt.show()
-
-
-# model_student = nn.Sequential(
-   # TODO: Build your own MLP for MNIST classification
-   # HINT: Use PyTorch documentation or an LLM
-# )
