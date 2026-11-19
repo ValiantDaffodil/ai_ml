@@ -3,6 +3,7 @@ import numpy as np
 
 SEQ_LENGTH = 30
 STRIDE = 15
+HEIGHT_CORRECTION = "foot_ground_v1"
 
 
 def load_pose(npz_path):
@@ -27,6 +28,14 @@ def load_pose(npz_path):
 
 def load_raw_keypoints(npz_path):
     return load_pose(npz_path)[0]
+
+
+def create_height_corrected_target(raw_seq):
+    """Set the lower foot to y=0 in each frame and clamp negative heights."""
+    seq = raw_seq.copy()
+    ground = np.minimum(seq[:, 31, 1], seq[:, 32, 1])
+    seq[:, :, 1] = np.maximum(seq[:, :, 1] - ground[:, None], 0)
+    return seq
 
 
 def create_sequences(motion, frame_ids=None):

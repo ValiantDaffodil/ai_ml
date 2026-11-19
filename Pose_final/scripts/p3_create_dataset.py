@@ -1,11 +1,11 @@
 ﻿
 from pathlib import Path
 import json
-from pose_data import SEQ_LENGTH, STRIDE, load_pose, create_sequences
+from pose_data import HEIGHT_CORRECTION, SEQ_LENGTH, STRIDE, load_pose, create_sequences
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
-INPUT_DIR = ROOT / "data" / "raw_keypoints"
+INPUT_DIR = ROOT / "data" / "processed"
 OUTPUT_DIR = ROOT / "data" / "dataset"
 
 VAL_RATIO = 0.2
@@ -34,6 +34,9 @@ def split_video_paths(paths, rng):
 def build_dataset():
     rng = np.random.default_rng(SEED)
 
+    if not INPUT_DIR.is_dir():
+        raise FileNotFoundError(f"Processed pose directory not found: {INPUT_DIR}. Run p2 first.")
+
     class_dirs = sorted(
         p for p in INPUT_DIR.iterdir() if p.is_dir()
     )
@@ -54,8 +57,9 @@ def build_dataset():
         raise ValueError("Action classification needs at least two class folders")
     for class_dir in class_dirs:
         label = labels[class_dir.name]
-        # paths = sorted(class_dir.glob("*.npy"))
-        paths = sorted(class_dir.glob("*.npz"))
+        paths = sorted(class_dir.glob("*_target.npz"))
+        if not paths:
+            raise ValueError(f"No *_target.npz files in {class_dir}. Run p2 first.")
 
         train_paths, val_paths = split_video_paths(paths, rng)
 
@@ -106,7 +110,12 @@ def build_dataset():
     np.save(OUTPUT_DIR / "y_val.npy", y_val)
 
     with open(OUTPUT_DIR / "metadata.json", "w", encoding="utf-8") as f:
-        json.dump({"fps": dataset_fps, "seq_length": SEQ_LENGTH, "stride": STRIDE}, f)
+        json.dump({
+            "fps": dataset_fps,
+            "seq_length": SEQ_LENGTH,
+            "stride": STRIDE,
+            "height_correction": HEIGHT_CORRECTION,
+        }, f)
     with open(OUTPUT_DIR / "labels.json", "w", encoding="utf-8") as f:
         json.dump(labels, f, indent=2, ensure_ascii=False)
 

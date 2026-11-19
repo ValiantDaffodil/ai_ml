@@ -4,7 +4,7 @@ from collections.abc import Iterable
 from pathlib import Path
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import numpy as np
 import torch
@@ -34,17 +34,23 @@ class PipelineTests(unittest.TestCase):
             for label in ("a", "b"):
                 write_pose(raw / label / "sample.npz", ids=ids, fps=60)
             arguments = ["p2", "--input-dir", str(raw), "--output-dir", str(processed)]
-            with patch("sys.argv", arguments), patch("utils.viser_test.PoseViser") as viewer:
+            viewer = Mock()
+            viewer_module = {"utils.viser_test": SimpleNamespace(PoseViser=viewer)}
+            with patch("sys.argv", arguments), patch.dict("sys.modules", viewer_module):
                 p2.main()
                 viewer.assert_not_called()
             for label in ("a", "b"):
                 target = np.load(processed / label / "sample_target.npy")
+                archived_target, frame_ids, _, fps = load_pose(processed / label / "sample_target.npz")
+                np.testing.assert_array_equal(archived_target, target)
+                np.testing.assert_array_equal(frame_ids, ids)
+                self.assertEqual(fps, 60)
                 self.assertEqual(target.shape, (45, 33, 3))
                 self.assertTrue((target[:, :, 1] >= 0).all())
                 csv = pd.read_csv(processed / label / "sample_target.csv")
                 self.assertEqual(csv.frame.unique().tolist(), ids)
                 self.assertAlmostEqual(csv.visibility.iloc[0], 0.7, places=5)
-            with patch("sys.argv", arguments + ["--vis"]), patch("utils.viser_test.PoseViser") as viewer:
+            with patch("sys.argv", arguments + ["--vis"]), patch.dict("sys.modules", viewer_module):
                 p2.main()
                 viewer.assert_called_once_with(fps=60)
                 timeline = viewer.return_value.play_sequence.call_args.args[0]
@@ -100,13 +106,19 @@ class PipelineTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             raw, dataset, models = root / "raw", root / "dataset", root / "models"
+            processed = root / "processed"
+            p2_args = ["p2", "--input-dir", str(raw), "--output-dir", str(processed)]
             dataset.mkdir()
             for label in ("a", "b", "c"):
                 for i in range(2):
                     write_pose(raw / label / f"{i}.npz")
-            with patch.object(p3, "INPUT_DIR", raw), patch.object(p3, "OUTPUT_DIR", dataset):
+            with patch("sys.argv", p2_args):
+                p2.main()
+            with patch.object(p3, "INPUT_DIR", processed), patch.object(p3, "OUTPUT_DIR", dataset):
                 p3.build_dataset()
-            self.assertEqual(np.load(dataset / "x_train.npy").shape, (6, 30, 99))
+            x_train = np.load(dataset / "x_train.npy")
+            self.assertEqual(x_train.shape, (6, 30, 99))
+            self.assertTrue((x_train[:, :, 31 * 3 + 1] == 0).all())
             with patch.object(p4, "DATA_DIR", dataset), patch.object(p4, "MODEL_DIR", models), patch.object(p4, "EPOCHS", 1):
                 p4.main()
             checkpoint = torch.load(models / "best_mlp.pth", weights_only=True)
@@ -117,7 +129,9 @@ class PipelineTests(unittest.TestCase):
             import pandas as pd
             self.assertAlmostEqual(pd.read_csv(csv).visibility.iloc[0], 0.7, places=5)
             write_pose(raw / "c" / "1.npz", fps=60)
-            with patch.object(p3, "INPUT_DIR", raw), patch.object(p3, "OUTPUT_DIR", dataset):
+            with patch("sys.argv", p2_args):
+                p2.main()
+            with patch.object(p3, "INPUT_DIR", processed), patch.object(p3, "OUTPUT_DIR", dataset):
                 with self.assertRaisesRegex(ValueError, "Mixed FPS"):
                     p3.build_dataset()
 

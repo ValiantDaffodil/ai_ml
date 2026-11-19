@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 # 프로젝트 루트와 scripts 폴더 등록
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
-from pose_data import load_pose, create_sequences
+from pose_data import HEIGHT_CORRECTION, create_height_corrected_target, load_pose, create_sequences
 
 # Import the same model used during training
 from p4_train_mlp import ActionMLP
@@ -91,7 +91,10 @@ def main():
     motion, frame_ids, visibility, fps = load_pose(input_path)
     if "fps" in metadata and not np.isclose(fps, metadata["fps"], atol=0.1):
         raise ValueError(f"Input FPS {fps} differs from training FPS {metadata['fps']}")
-    sequences = create_sequences(motion, frame_ids)
+    model_motion = motion
+    if metadata.get("height_correction") == HEIGHT_CORRECTION:
+        model_motion = create_height_corrected_target(motion)
+    sequences = create_sequences(model_motion, frame_ids)
     if len(sequences) == 0:
         raise ValueError("No continuous 30-frame pose sequence found")
 

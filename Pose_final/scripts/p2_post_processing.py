@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
-from pose_data import load_pose
+from pose_data import create_height_corrected_target, load_pose
 
 RAW_KEYPOINTS_DIR = ROOT / "data" / "raw_keypoints"
 OUT_DIR = ROOT / "data" / "processed"
@@ -17,32 +17,6 @@ def load_raw_keypoints(npz_path):
     """Load BlazePose raw data (T,33,3)."""
     return load_pose(npz_path)[0]
 
-
-def create_height_corrected_target(raw_seq):
-    """
-    raw_seq: (T,33,3)
-    Return target height corrected (T,33,3)
-    """
-
-    seq = raw_seq.copy()
-
-    # BlazePose foot joints
-    left_foot = 31
-    right_foot = 32
-
-    # 모든 프레임에서 발의 y값 중 최소값 → ground level
-    foot_y = np.minimum(seq[:, left_foot, 1], seq[:, right_foot, 1])
-    
-    # reshape to (T,1) → broadcast to (T,33)
-    frame_ground = foot_y[:, None]
-
-    # 전체 시퀀스를 ground=0으로 맞춤
-    seq[:, :, 1] -= frame_ground
-
-    # 땅 아래(-)로 떨어지지 않게 clamp
-    seq[:, :, 1] = np.maximum(seq[:, :, 1], 0)
-
-    return seq
 
 def export_unity_csv(motion, output_path: str | Path, frame_ids=None, visibility=None):
     """
@@ -95,7 +69,7 @@ def export_unity_csv(motion, output_path: str | Path, frame_ids=None, visibility
     print(f"Total rows: {len(df)}")
 
 def main():
-    parser = argparse.ArgumentParser(description="Correct pose ground height and export NPY/CSV")
+    parser = argparse.ArgumentParser(description="Correct pose ground height and export NPZ/NPY/CSV")
     parser.add_argument("--input-dir", type=Path, default=RAW_KEYPOINTS_DIR)
     parser.add_argument("--output-dir", type=Path, default=OUT_DIR)
     parser.add_argument("--vis", action="store_true", help="Preview the last processed sequence")
@@ -131,6 +105,17 @@ def main():
 
         output_path = output_dir / f"{base}_target.csv"
         export_unity_csv(target_seq, output_path, frame_ids, visibility)
+
+        n_frames, n_landmarks, _ = target_seq.shape
+        target_rows = np.column_stack((
+            np.repeat(frame_ids, n_landmarks),
+            np.tile(np.arange(n_landmarks), n_frames),
+            target_seq.reshape(-1, 3),
+            visibility.ravel(),
+        ))
+        target_archive = output_dir / f"{base}_target.npz"
+        np.savez_compressed(target_archive, data=target_rows, fps=fps)
+        print(f"Saved training target: {target_archive}")
         if args.vis:
             preview = (target_seq, frame_ids, fps)
 
