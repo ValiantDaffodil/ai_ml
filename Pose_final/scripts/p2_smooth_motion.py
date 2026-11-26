@@ -55,23 +55,24 @@ def main():
     parser.add_argument("--sigma-ms", type=float, default=DEFAULT_SIGMA_MS,
                         help="Gaussian smoothing strength in milliseconds (default: %(default)s)")
     args = parser.parse_args()
+    input_dir: Path = args.input_dir
     if not np.isfinite(args.sigma_ms) or args.sigma_ms <= 0:
         parser.error("--sigma-ms must be finite and positive")
-    if not args.input_dir.is_dir():
-        raise FileNotFoundError(f"Raw keypoint directory not found: {args.input_dir}")
-    if args.output_dir.resolve().is_relative_to(args.input_dir.resolve()):
+    if not input_dir.is_dir():
+        raise FileNotFoundError(f"Raw keypoint directory not found: {input_dir}")
+    if args.output_dir.resolve().is_relative_to(input_dir.resolve()):
         parser.error("--output-dir must be outside --input-dir")
 
-    paths = sorted(args.input_dir.rglob("*.npz"))
+    paths = sorted(input_dir.rglob("*.npz"))
     if not paths:
-        raise ValueError(f"No pose NPZ files found: {args.input_dir}")
+        raise ValueError(f"No pose NPZ files found: {input_dir}")
 
     for path in paths:
         motion, frame_ids, visibility, fps = load_pose(path)
         smoothed = smooth_motion(motion, frame_ids, fps, args.sigma_ms)
         target = create_height_corrected_target(smoothed)
 
-        output_dir = args.output_dir / path.relative_to(args.input_dir).parent
+        output_dir = args.output_dir / path.relative_to(input_dir).parent
         output_dir.mkdir(parents=True, exist_ok=True)
         stem = f"{path.stem}_smoothed"
         np.save(output_dir / f"{stem}.npy", target)

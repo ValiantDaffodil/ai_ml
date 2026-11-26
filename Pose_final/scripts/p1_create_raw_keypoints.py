@@ -1,5 +1,6 @@
 ﻿"""Extract world landmarks with MediaPipe Tasks (VIDEO mode)."""
 import argparse
+import csv
 from pathlib import Path
 import re
 from urllib.request import urlopen
@@ -108,16 +109,66 @@ def extract_3d_keypoints(video_path, dir_path=RAW_KEYPOINT_DIR, name="Data", mod
     return out_path
 
 
+def load_video_list(list_path):
+    """Read source/label pairs. Resolve local paths relative to the CSV file."""
+    entries = []
+    with list_path.open(encoding="utf-8-sig", newline="") as file:
+        reader = csv.DictReader(file, strict=True)
+        if reader.fieldnames != ["source", "label"]:
+            raise ValueError(f"{list_path}: expected CSV header source,label")
+        for row in reader:
+            source = (row["source"] or "").strip()
+            label = (row["label"] or "").strip()
+            if None in row or not source or not label:
+                raise ValueError(f"{list_path}:{reader.line_num}: expected a source and a label")
+            try:
+                label = safe_name(label)
+            except ValueError as error:
+                raise ValueError(f"{list_path}:{reader.line_num}: {error}") from error
+            if not source.lower().startswith("https://"):
+                source = (list_path.parent / Path(source).expanduser()).resolve()
+                if not source.is_file():
+                    raise ValueError(f"{list_path}:{reader.line_num}: video file not found: {source}")
+            entries.append((source, label))
+    if not entries:
+        raise ValueError(f"{list_path}: no video entries")
+    return entries
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--url", action="append", help="YouTube URL; repeat for multiple videos")
     source.add_argument("--video", type=Path, help="Local video")
-    parser.add_argument("--label", required=True, help="Class folder, e.g. forehand")
+    source.add_argument("--video-list", type=Path, help="UTF-8 CSV with source,label columns")
+    parser.add_argument("--label", help="Class folder for --video or --url, e.g. forehand")
     parser.add_argument("--split", choices=("train", "test"), default="train")
     parser.add_argument("--model", type=Path, default=MODEL_PATH)
     args = parser.parse_args()
-    directory = (RAW_KEYPOINT_DIR if args.split == "train" else RAW_TEST_DIR) / safe_name(args.label)
+    output_root = RAW_KEYPOINT_DIR if args.split == "train" else RAW_TEST_DIR
+    if args.video_list is not None:
+        if args.label is not None:
+            parser.error("--label is set per row with --video-list")
+        try:
+            entries = load_video_list(args.video_list)
+        except (OSError, ValueError, csv.Error) as error:
+            parser.error(str(error))
+
+        destinations = set()
+        for video, label in entries:
+            path, name = (video, video.stem) if isinstance(video, Path) else download_youtube(video)
+            directory = output_root / label
+            destination = directory / f"{safe_name(name)}.npz"
+            key = str(destination).casefold()
+            if key in destinations:
+                parser.error(f"Multiple list entries map to the same output: {destination}")
+            destinations.add(key)
+            extract_3d_keypoints(path, directory, name, args.model)
+        return
+
+    if args.label is None:
+        parser.error("--label is required with --video or --url")
+    directory = output_root / safe_name(args.label)
     if args.video:
         extract_3d_keypoints(args.video, directory, args.video.stem, args.model)
     else:

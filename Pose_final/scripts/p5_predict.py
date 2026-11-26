@@ -1,5 +1,4 @@
-﻿
-from pathlib import Path
+﻿from pathlib import Path
 import sys
 import json
 
@@ -55,6 +54,7 @@ def export_unity_csv(motion, output_path, frame_ids=None, visibility=None):
     df.to_csv(output_path, index=False)
 
     print(f"Unity CSV saved: {output_path}")
+
 
 def main():
     parser = argparse.ArgumentParser(description="Predict action from pose NPZ")
@@ -121,7 +121,6 @@ def main():
 
     print(f"\nPredicted action: {predicted_label}")
 
-
     # Export keypoints for Unity
     output_path = (
         ROOT / "data" / "output" /
@@ -155,4 +154,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
