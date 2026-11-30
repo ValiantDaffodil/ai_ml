@@ -1,9 +1,8 @@
-﻿
+"""Build reproducible train/validation splits from eligible, separate videos."""
 from pathlib import Path
 import json
 from pose_data import HEIGHT_CORRECTION, SEQ_LENGTH, STRIDE, load_pose, create_sequences
 import numpy as np
-
 ROOT = Path(__file__).resolve().parent.parent
 INPUT_DIR = ROOT / "data" / "processed"
 OUTPUT_DIR = ROOT / "data" / "dataset"
@@ -13,9 +12,9 @@ SEED = 42
 
 
 def split_video_paths(paths, rng):
-    """
-    Split by video, not by individual sequence.
-    """
+    """Split by video to keep overlapping windows out of the other split."""
+    if not 0 < VAL_RATIO < 1:
+        raise ValueError("VAL_RATIO must be between 0 and 1")
     paths = list(paths)
     rng.shuffle(paths)
 
@@ -61,7 +60,23 @@ def build_dataset():
         if not paths:
             raise ValueError(f"No *_target.npz files in {class_dir}. Run p2 first.")
 
-        train_paths, val_paths = split_video_paths(paths, rng)
+        # Filter before splitting: short/gapped videos must not occupy a split's
+        # only slot when there are enough usable videos in the same class.
+        sequences_by_path = {}
+        for path in paths:
+            motion, frame_ids, _, fps = load_pose(path)
+            if dataset_fps is None:
+                dataset_fps = fps
+            elif not np.isclose(fps, dataset_fps, atol=0.1, rtol=0):
+                raise ValueError(f"Mixed FPS: {path} has {fps}, expected {dataset_fps}. Resample source videos first.")
+            sequences = create_sequences(motion, frame_ids)
+            if len(sequences):
+                sequences_by_path[path] = sequences
+            else:
+                print(f"  Skipped (no continuous {SEQ_LENGTH}-frame sequence): {path}")
+        if len(sequences_by_path) < 2:
+            raise ValueError(f"{class_dir.name}: need at least two videos with continuous {SEQ_LENGTH}-frame sequences")
+        train_paths, val_paths = split_video_paths(sequences_by_path, rng)
 
         print(f"\nClass: {class_dir.name}")
         print(f"  Train videos: {len(train_paths)}")
@@ -72,22 +87,12 @@ def build_dataset():
             ("val", val_paths),
         ]:
             for path in selected_paths:
-                motion, frame_ids, _, fps = load_pose(path)
-                if dataset_fps is None:
-                    dataset_fps = fps
-                elif not np.isclose(fps, dataset_fps, atol=0.1):
-                    raise ValueError(f"Mixed FPS: {path} has {fps}, expected {dataset_fps}. Resample source videos first.")
-                sequences = create_sequences(motion, frame_ids)
-
-                if len(sequences) == 0:
-                    print(f"  Skipped (too short): {path.name}")
-                    continue
-
+                sequences = sequences_by_path[path]
                 if split == "train":
-                    x_train.extend(sequences)
+                    x_train.append(sequences)
                     y_train.extend([label] * len(sequences))
                 else:
-                    x_val.extend(sequences)
+                    x_val.append(sequences)
                     y_val.extend([label] * len(sequences))
 
     if not x_train or not x_val:
@@ -98,8 +103,8 @@ def build_dataset():
     if set(y_train) != set(labels.values()) or set(y_val) != set(labels.values()):
         raise ValueError("Every class needs a continuous 30-frame sequence in both splits")
 
-    x_train = np.asarray(x_train, dtype=np.float32)
-    x_val = np.asarray(x_val, dtype=np.float32)
+    x_train = np.concatenate(x_train)
+    x_val = np.concatenate(x_val)
     y_train = np.asarray(y_train, dtype=np.int64)
     y_val = np.asarray(y_val, dtype=np.int64)
 

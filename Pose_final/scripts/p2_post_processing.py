@@ -1,3 +1,5 @@
+"""Correct pose ground height and export training archives and Unity CSV files."""
+
 import argparse
 import numpy as np
 import pandas as pd
@@ -8,7 +10,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
-from pose_data import create_height_corrected_target, load_pose
+from pose_data import create_height_corrected_target, load_pose, pose_rows
 
 RAW_KEYPOINTS_DIR = ROOT / "data" / "raw_keypoints"
 OUT_DIR = ROOT / "data" / "processed"
@@ -19,40 +21,12 @@ def load_raw_keypoints(npz_path):
 
 
 def export_unity_csv(motion, output_path: str | Path, frame_ids=None, visibility=None):
-    """
-    motion: (T, 33, 3)
-    Export Unity-compatible CSV.
-    """
-
-    t_pp, n_landmarks, _ = motion.shape
-
-    rows = []
-
-    for t in range(t_pp):
-        for landmark in range(n_landmarks):
-
-            x, y, z = motion[t, landmark]
-
-            rows.append([
-                t if frame_ids is None else frame_ids[t],
-                landmark,
-                float(x),
-                float(y),
-                float(z),
-                1.0 if visibility is None else visibility[t, landmark]
-            ])
-
+    """Export validated poses, preserving source frame IDs and visibility."""
+    rows = pose_rows(motion, frame_ids, visibility)
     df = pd.DataFrame(
-        rows,
-        columns=[
-            "frame",
-            "landmark",
-            "x",
-            "y",
-            "z",
-            "visibility"
-        ]
+        rows, columns=["frame", "landmark", "x", "y", "z", "visibility"]
     )
+    df = df.astype({"frame": np.int64, "landmark": np.int64})
 
     output_file = Path(output_path).resolve()
     output_file.parent.mkdir(parents=True, exist_ok=True)
@@ -64,9 +38,6 @@ def export_unity_csv(motion, output_path: str | Path, frame_ids=None, visibility
     )
 
     print(f"Unity CSV saved: {output_file}")
-    print(f"Frames: {t_pp}")
-    print(f"Landmarks: {n_landmarks}")
-    print(f"Total rows: {len(df)}")
 
 def main():
     parser = argparse.ArgumentParser(description="Correct pose ground height and export NPZ/NPY/CSV")
@@ -76,6 +47,8 @@ def main():
     args = parser.parse_args()
     if not args.input_dir.is_dir():
         raise FileNotFoundError(f"Raw keypoint directory not found: {args.input_dir}")
+    if args.output_dir.resolve().is_relative_to(args.input_dir.resolve()):
+        parser.error("--output-dir must be outside --input-dir")
     paths = sorted(args.input_dir.rglob("*.npz"))
     print(f"Found {len(paths)} raw keypoint files")
     if not paths:
@@ -87,17 +60,11 @@ def main():
         output_dir = args.output_dir / path.relative_to(args.input_dir).parent
         output_dir.mkdir(parents=True, exist_ok=True)
 
-        # -------------------------------
-        # 1) Load raw BlazePose sequence
-        # -------------------------------
         raw_seq, frame_ids, visibility, fps = load_pose(path)
         raw_out_path = output_dir / f"{base}_raw.npy"
         np.save(raw_out_path, raw_seq)
         print(f"Saved raw → {raw_out_path}")
 
-        # ---------------------------------------
-        # 2) Create height-corrected target (GT)
-        # ---------------------------------------
         target_seq = create_height_corrected_target(raw_seq)
         target_out_path = output_dir / f"{base}_target.npy"
         np.save(target_out_path, target_seq)
@@ -106,13 +73,7 @@ def main():
         output_path = output_dir / f"{base}_target.csv"
         export_unity_csv(target_seq, output_path, frame_ids, visibility)
 
-        n_frames, n_landmarks, _ = target_seq.shape
-        target_rows = np.column_stack((
-            np.repeat(frame_ids, n_landmarks),
-            np.tile(np.arange(n_landmarks), n_frames),
-            target_seq.reshape(-1, 3),
-            visibility.ravel(),
-        ))
+        target_rows = pose_rows(target_seq, frame_ids, visibility)
         target_archive = output_dir / f"{base}_target.npz"
         np.savez_compressed(target_archive, data=target_rows, fps=fps)
         print(f"Saved training target: {target_archive}")

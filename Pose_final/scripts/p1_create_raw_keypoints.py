@@ -3,6 +3,7 @@ import argparse
 import csv
 from pathlib import Path
 import re
+from tempfile import NamedTemporaryFile
 from urllib.request import urlopen
 import warnings
 
@@ -16,18 +17,21 @@ RAW_KEYPOINT_DIR = ROOT / "data" / "raw_keypoints"
 RAW_TEST_DIR = ROOT / "data" / "test_keypoints"
 MODEL_PATH = ROOT / "models" / "pose_landmarker_heavy.task"
 MODEL_URL = "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_heavy/float16/1/pose_landmarker_heavy.task"
+LANDMARK_COUNT = 33
+RESERVED_NAMES = {"CON", "PRN", "AUX", "NUL"} | {
+    f"{prefix}{index}" for prefix in ("COM", "LPT") for index in range(1, 10)
+}
 
 
-def safe_name(value):
-    name = re.sub(r'[<>:"/\\|?*\x00-\x1f]', '_', value).strip(' .')[:120]
+def safe_name(value: str) -> str:
+    """Return a bounded Windows-safe filename component, without an extension."""
+    name = re.sub(r'[<>:"/\\|?*\x00-\x1f]', '_', value).strip(' .')[:120].rstrip(' .')
     if not name or name in {'.', '..'}:
         raise ValueError("A nonempty name is required")
-    reserved = {'CON', 'PRN', 'AUX', 'NUL'}
-    reserved.update(f'{prefix}{i}' for prefix in ('COM', 'LPT') for i in range(1, 10))
-    return '_' + name if name.split('.')[0].upper() in reserved else name
+    return '_' + name if name.split('.')[0].upper() in RESERVED_NAMES else name
 
 
-def download_youtube(url):
+def download_youtube(url: str) -> tuple[Path, str]:
     from pytubefix import YouTube
     yt = YouTube(url)
     name = safe_name(f"{yt.video_id}_{yt.title}")
@@ -39,24 +43,71 @@ def download_youtube(url):
     return Path(path), name
 
 
-def ensure_model(path):
-    path = Path(path)
+def ensure_model(path: str | Path) -> Path:
+    """Download the default model atomically; custom models must already exist."""
+    path = Path(path).resolve()
     if not path.is_file():
-        if path != MODEL_PATH:
+        if path != MODEL_PATH.resolve():
             raise FileNotFoundError(path)
         path.parent.mkdir(parents=True, exist_ok=True)
-        temporary = path.with_suffix(".download")
+        temporary = None
         try:
-            with urlopen(MODEL_URL, timeout=120) as response, temporary.open("wb") as out:
-                while chunk := response.read(1024 * 1024):
-                    out.write(chunk)
+            with NamedTemporaryFile(dir=path.parent, suffix=".download", delete=False) as out:
+                temporary = Path(out.name)
+                with urlopen(MODEL_URL, timeout=120) as response:
+                    while chunk := response.read(1024 * 1024):
+                        out.write(chunk)
+            if temporary.stat().st_size == 0:
+                raise ValueError("Downloaded model is empty")
             temporary.replace(path)
         finally:
-            temporary.unlink(missing_ok=True)
+            if temporary is not None:
+                temporary.unlink(missing_ok=True)
     return path
 
 
-def extract_3d_keypoints(video_path, dir_path=RAW_KEYPOINT_DIR, name="Data", model_path=MODEL_PATH):
+def landmark_rows(landmarks, frame_index: int) -> list[list[float]]:
+    """Validate one complete pose and flip Y for the downstream coordinate system."""
+    if len(landmarks) != LANDMARK_COUNT:
+        raise ValueError(f"Expected {LANDMARK_COUNT} landmarks at frame {frame_index}")
+    rows = []
+    for index, landmark in enumerate(landmarks):
+        coordinates = (landmark.x, landmark.y, landmark.z)
+        if any(value is None for value in coordinates) or not np.isfinite(coordinates).all():
+            raise ValueError(f"Invalid coordinates at frame {frame_index}, landmark {index}")
+        visibility = landmark.visibility if landmark.visibility is not None else 0.0
+        if not np.isfinite(visibility) or not 0 <= visibility <= 1:
+            raise ValueError(f"Invalid visibility at frame {frame_index}, landmark {index}")
+        x, y, z = coordinates
+        rows.append([frame_index, index, x, -y, z, visibility])
+    return rows
+
+
+def save_keypoints(path: Path, rows: list[list[float]], fps: float, total_frames: int) -> None:
+    """Replace the destination only after a complete archive has been written."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = None
+    try:
+        with NamedTemporaryFile(dir=path.parent, suffix=".npz", delete=False) as output:
+            temporary = Path(output.name)
+            np.savez_compressed(
+                output, data=np.asarray(rows, dtype=np.float64), fps=fps,
+                total_frames=total_frames, extractor="tasks_pose_landmarker_heavy",
+            )
+        temporary.replace(path)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+
+
+def extract_3d_keypoints(
+    video_path: str | Path,
+    dir_path: str | Path = RAW_KEYPOINT_DIR,
+    name: str = "Data",
+    model_path: str | Path = MODEL_PATH,
+) -> Path:
+    """Extract world poses, preserving source frame IDs, FPS and missing-pose gaps."""
+    out_path = Path(dir_path) / f"{safe_name(name)}.npz"
     cap = cv2.VideoCapture(str(video_path))
     rows = []
     try:
@@ -66,7 +117,10 @@ def extract_3d_keypoints(video_path, dir_path=RAW_KEYPOINT_DIR, name="Data", mod
         if not np.isfinite(fps) or fps <= 0:
             raise ValueError("Video has no valid FPS")
         if not np.isclose(fps, 30, atol=0.1):
-            warnings.warn(f"Source FPS is {fps:g}. Use consistent FPS for training/test videos.")
+            warnings.warn(
+                f"Source FPS is {fps:g}. Use consistent FPS for training/test videos.",
+                stacklevel=2,
+            )
         # Python handles Unicode paths; avoid MediaPipe's native Windows file loader.
         model_data = ensure_model(model_path).read_bytes()
         options = mp.tasks.vision.PoseLandmarkerOptions(
@@ -84,33 +138,26 @@ def extract_3d_keypoints(video_path, dir_path=RAW_KEYPOINT_DIR, name="Data", mod
                 ret, frame = cap.read()
                 if not ret:
                     break
+                # VIDEO mode requires strictly increasing millisecond timestamps.
                 timestamp = max(last_timestamp + 1, round(frame_idx * 1000 / fps))
                 last_timestamp = timestamp
                 image = mp.Image(image_format=mp.ImageFormat.SRGB, data=cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
                 result = landmarker.detect_for_video(image, timestamp)
                 if result.pose_world_landmarks:
-                    for i, lm in enumerate(result.pose_world_landmarks[0]):
-                        x, y, z = lm.x, lm.y, lm.z
-                        if x is None or y is None or z is None:
-                            raise ValueError(f"Missing landmark coordinates at frame {frame_idx}, landmark {i}")
-                        rows.append([frame_idx, i, x, -y, z,
-                                     lm.visibility if lm.visibility is not None else 0.0])
+                    rows.extend(landmark_rows(result.pose_world_landmarks[0], frame_idx))
                 frame_idx += 1
     finally:
         cap.release()
     if not rows:
         raise ValueError(f"No pose detected: {video_path}")
-    output_dir = Path(dir_path)
-    output_dir.mkdir(parents=True, exist_ok=True)
-    out_path = output_dir / f"{safe_name(name)}.npz"
-    np.savez_compressed(out_path, data=np.asarray(rows, dtype=np.float64), fps=fps,
-                        total_frames=frame_idx, extractor="tasks_pose_landmarker_heavy")
-    print(f"Saved {len(rows) // 33}/{frame_idx} detected frames: {out_path}")
+    save_keypoints(out_path, rows, fps, frame_idx)
+    print(f"Saved {len(rows) // LANDMARK_COUNT}/{frame_idx} detected frames: {out_path}")
     return out_path
 
 
-def load_video_list(list_path):
+def load_video_list(list_path: str | Path) -> list[tuple[str | Path, str]]:
     """Read source/label pairs. Resolve local paths relative to the CSV file."""
+    list_path = Path(list_path).resolve()
     entries = []
     with list_path.open(encoding="utf-8-sig", newline="") as file:
         reader = csv.DictReader(file, strict=True)
@@ -154,27 +201,32 @@ def main():
         except (OSError, ValueError, csv.Error) as error:
             parser.error(str(error))
 
-        destinations = set()
-        for video, label in entries:
-            path, name = (video, video.stem) if isinstance(video, Path) else download_youtube(video)
-            directory = output_root / label
-            destination = directory / f"{safe_name(name)}.npz"
-            key = str(destination).casefold()
-            if key in destinations:
-                parser.error(f"Multiple list entries map to the same output: {destination}")
-            destinations.add(key)
-            extract_3d_keypoints(path, directory, name, args.model)
-        return
-
-    if args.label is None:
-        parser.error("--label is required with --video or --url")
-    directory = output_root / safe_name(args.label)
-    if args.video:
-        extract_3d_keypoints(args.video, directory, args.video.stem, args.model)
     else:
-        for url in args.url:
-            path, name = download_youtube(url)
-            extract_3d_keypoints(path, directory, name, args.model)
+        if args.label is None:
+            parser.error("--label is required with --video or --url")
+        try:
+            label = safe_name(args.label or "")
+        except ValueError as error:
+            parser.error(str(error))
+        sources = [args.video] if args.video is not None else args.url
+        entries = [(video, label) for video in sources]
+
+    # Resolve the entire batch before extraction so duplicate names cannot partly
+    # overwrite results before an input error is reported. Match Windows casing.
+    destinations = set()
+    jobs = []
+    for video, label in entries:
+        path, name = (video, video.stem) if isinstance(video, Path) else download_youtube(video)
+        directory = output_root / label
+        destination = directory / f"{safe_name(name)}.npz"
+        key = str(destination.resolve()).casefold()
+        if key in destinations:
+            parser.error(f"Multiple inputs map to the same output: {destination}")
+        destinations.add(key)
+        jobs.append((path, directory, name))
+
+    for path, directory, name in jobs:
+        extract_3d_keypoints(path, directory, name, args.model)
 
 
 if __name__ == "__main__":

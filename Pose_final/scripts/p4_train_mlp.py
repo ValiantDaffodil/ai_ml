@@ -1,11 +1,13 @@
-﻿
+"""Train an action MLP after validating dataset and preprocessing metadata."""
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 
 import json
 import numpy as np
 import torch
 import torch.nn as nn
 from torch.utils.data import TensorDataset, DataLoader
+from pose_data import FEATURE_COUNT, SEQ_LENGTH, validate_labels, validate_metadata
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data" / "dataset"
@@ -18,7 +20,7 @@ LEARNING_RATE = 0.001
 
 
 class ActionMLP(nn.Module):
-    def __init__(self, input_size=30 * 99, num_classes=2):
+    def __init__(self, input_size=SEQ_LENGTH * FEATURE_COUNT, num_classes=2):
         super().__init__()
 
         self.network = nn.Sequential(
@@ -34,27 +36,87 @@ class ActionMLP(nn.Module):
         return self.network(x)
 
 
+def load_training_data(data_dir: Path):
+    """Validate arrays and preprocessing before allocating tensors or a model."""
+    labels = json.loads((data_dir / "labels.json").read_text(encoding="utf-8"))
+    validate_labels(labels)
+    metadata_path = data_dir / "metadata.json"
+    metadata = json.loads(metadata_path.read_text(encoding="utf-8")) if metadata_path.exists() else {}
+    validate_metadata(metadata)
+    splits = []
+    for split in ("train", "val"):
+        inputs = np.load(data_dir / f"x_{split}.npy", allow_pickle=False)
+        targets = np.load(data_dir / f"y_{split}.npy", allow_pickle=False)
+        if (inputs.ndim != 3 or inputs.shape[1:] != (SEQ_LENGTH, FEATURE_COUNT)
+                or not len(inputs) or not np.issubdtype(inputs.dtype, np.number)
+                or np.iscomplexobj(inputs) or not np.isfinite(inputs).all()):
+            raise ValueError(f"{split}: expected nonempty finite (N, {SEQ_LENGTH}, {FEATURE_COUNT}) inputs")
+        inputs = inputs.astype(np.float32, copy=False)
+        if not np.isfinite(inputs).all():
+            raise ValueError(f"{split}: inputs exceed float32 range")
+        if (targets.shape != (len(inputs),) or not np.issubdtype(targets.dtype, np.integer)
+                or not np.isin(targets, list(labels.values())).all()):
+            raise ValueError(f"{split}: invalid labels")
+        if set(targets.tolist()) != set(labels.values()):
+            raise ValueError(f"{split}: every class needs valid sequences")
+        splits.append((inputs, targets.astype(np.int64, copy=False)))
+    return splits, labels, metadata
+
+
+def save_checkpoint(path: Path, model, labels, metadata):
+    """Preserve the previous checkpoint if writing the new one fails."""
+    temporary = None
+    try:
+        with NamedTemporaryFile(dir=path.parent, suffix=".pth", delete=False) as output:
+            temporary = Path(output.name)
+            torch.save({"state_dict": model.state_dict(), "labels": labels, "metadata": metadata}, output)
+        temporary.replace(path)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+
+
+def run_epoch(model, loader, criterion, device, optimizer=None):
+    """Run a training or evaluation pass and return sample-weighted metrics."""
+    model.train(optimizer is not None)
+    total_loss, correct, count = 0.0, 0, 0
+    with torch.set_grad_enabled(optimizer is not None):
+        for inputs, targets in loader:
+            inputs, targets = inputs.to(device), targets.to(device)
+            if optimizer is not None:
+                optimizer.zero_grad(set_to_none=True)
+            logits = model(inputs)
+            loss = criterion(logits, targets)
+            if not torch.isfinite(loss).item():
+                raise ValueError("Non-finite loss; check input scale and learning rate")
+            if optimizer is not None:
+                loss.backward()
+                optimizer.step()
+            total_loss += loss.item() * len(targets)
+            correct += (logits.argmax(dim=1) == targets).sum().item()
+            count += len(targets)
+    if count == 0:
+        raise ValueError("Cannot run an epoch with an empty dataset")
+    return total_loss / count, correct / count
+
+
 def main():
+    if EPOCHS < 1 or BATCH_SIZE < 1 or not np.isfinite(LEARNING_RATE) or LEARNING_RATE <= 0:
+        raise ValueError("Epochs, batch size and learning rate must be positive")
     torch.manual_seed(42)
+    splits, labels, metadata = load_training_data(DATA_DIR)
+    (x_train, y_train), (x_val, y_val) = splits
 
     device = torch.device(
         "cuda" if torch.cuda.is_available() else "cpu"
     )
     print("Device:", device)
 
-    # Load dataset
-    x_train = np.load(DATA_DIR / "x_train.npy")
-    y_train = np.load(DATA_DIR / "y_train.npy")
-    x_val = np.load(DATA_DIR / "x_val.npy")
-    y_val = np.load(DATA_DIR / "y_val.npy")
-
     train_dataset = TensorDataset(
-        torch.tensor(x_train, dtype=torch.float32),
-        torch.tensor(y_train, dtype=torch.long)
+        torch.from_numpy(x_train), torch.from_numpy(y_train)
     )
     val_dataset = TensorDataset(
-        torch.tensor(x_val, dtype=torch.float32),
-        torch.tensor(y_val, dtype=torch.long)
+        torch.from_numpy(x_val), torch.from_numpy(y_val)
     )
 
     train_loader = DataLoader(
@@ -64,20 +126,6 @@ def main():
         val_dataset, batch_size=BATCH_SIZE
     )
 
-    # Create MLP model
-    with open(DATA_DIR / "labels.json", encoding="utf-8") as f:
-        labels = json.load(f)
-    if len(labels) < 2 or sorted(labels.values()) != list(range(len(labels))):
-        raise ValueError("Need at least two classes with contiguous label IDs")
-    for x_tl, y_tl in ((x_train, y_train), (x_val, y_val)):
-        if x_tl.ndim != 3 or x_tl.shape[1:] != (30, 99) or not len(x_tl) or not np.isfinite(x_tl).all():
-            raise ValueError("Expected nonempty, finite (N, 30, 99) inputs")
-        if y_tl.shape != (len(x_tl),) or not np.issubdtype(y_tl.dtype, np.integer) or not np.isin(y_tl, list(labels.values())).all():
-            raise ValueError("Invalid labels")
-        if set(y_tl.tolist()) != set(labels.values()):
-            raise ValueError("Every class needs valid sequences in both splits")
-    metadata_path = DATA_DIR / "metadata.json"
-    metadata = json.loads(metadata_path.read_text(encoding="utf-8")) if metadata_path.exists() else {}
     MODEL_DIR.mkdir(parents=True, exist_ok=True)
     model = ActionMLP(num_classes=len(labels)).to(device)
 
@@ -91,49 +139,8 @@ def main():
 
     for epoch in range(EPOCHS):
 
-        # Training
-        model.train()
-        train_loss = 0.0
-        train_correct = 0
-
-        for x_tl, y_tl in train_loader:
-            x_tl, y_tl = x_tl.to(device), y_tl.to(device)
-
-            optimizer.zero_grad()
-
-            logits = model(x_tl)
-            loss = criterion(logits, y_tl)
-
-            loss.backward()
-            optimizer.step()
-
-            train_loss += loss.item() * len(y_tl)
-            train_correct += (
-                    logits.argmax(dim=1) == y_tl
-            ).sum().item()
-
-        # Validation
-        model.eval()
-        val_loss = 0.0
-        val_correct = 0
-
-        with torch.no_grad():
-            for x_tl, y_tl in val_loader:
-                x_tl, y_tl = x_tl.to(device), y_tl.to(device)
-
-                logits = model(x_tl)
-                loss = criterion(logits, y_tl)
-
-                val_loss += loss.item() * len(y_tl)
-                val_correct += (
-                        logits.argmax(dim=1) == y_tl
-                ).sum().item()
-
-        train_loss /= len(train_dataset)
-        val_loss /= len(val_dataset)
-
-        train_acc = train_correct / len(train_dataset)
-        val_acc = val_correct / len(val_dataset)
+        train_loss, train_acc = run_epoch(model, train_loader, criterion, device, optimizer)
+        val_loss, val_acc = run_epoch(model, val_loader, criterion, device)
 
         print(
             f"Epoch {epoch + 1:02d}/{EPOCHS} | "
@@ -146,10 +153,7 @@ def main():
         if val_acc > best_val_acc:
             best_val_acc = val_acc
 
-            torch.save(
-                {"state_dict": model.state_dict(), "labels": labels, "metadata": metadata},
-                MODEL_DIR / "best_mlp.pth"
-            )
+            save_checkpoint(MODEL_DIR / "best_mlp.pth", model, labels, metadata)
 
     print("\nTraining completed.")
     print(f"Best validation accuracy: {best_val_acc:.3f}")

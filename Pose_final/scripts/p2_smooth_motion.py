@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 
 from p2_post_processing import RAW_KEYPOINTS_DIR, ROOT, export_unity_csv
-from pose_data import create_height_corrected_target, load_pose
+from pose_data import create_height_corrected_target, load_pose, pose_rows, validate_motion
 
 
 OUT_DIR = ROOT / "data" / "processed_smoothed"
@@ -15,6 +15,7 @@ DEFAULT_SIGMA_MS = 50.0
 
 def smooth_motion(motion, frame_ids, fps, sigma_ms=DEFAULT_SIGMA_MS):
     """Apply a symmetric Gaussian filter independently to each continuous run."""
+    motion, frame_ids = validate_motion(motion, frame_ids)
     if not np.isfinite(sigma_ms) or sigma_ms <= 0:
         raise ValueError("Smoothing sigma must be finite and positive")
     sigma_frames = (sigma_ms / 1000.0) * fps
@@ -78,13 +79,7 @@ def main():
         np.save(output_dir / f"{stem}.npy", target)
         export_unity_csv(target, output_dir / f"{stem}.csv", frame_ids, visibility)
 
-        n_landmarks = target.shape[1]
-        rows = np.column_stack((
-            np.repeat(frame_ids, n_landmarks),
-            np.tile(np.arange(n_landmarks), len(frame_ids)),
-            target.reshape(-1, 3),
-            visibility.ravel(),
-        ))
+        rows = pose_rows(target, frame_ids, visibility)
         archive = output_dir / f"{stem}.npz"
         np.savez_compressed(archive, data=rows, fps=fps, smoothing_sigma_ms=args.sigma_ms)
         print(f"Saved smoothed motion: {archive}")
