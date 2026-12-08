@@ -19,15 +19,14 @@ from pose_data import (
     load_pose, create_sequences, validate_labels, validate_metadata,
 )
 from p2_post_processing import export_unity_csv
+from p2_smooth_motion import smooth_motion
 
 # Import the same model used during training
 from p4_train_mlp import ActionMLP
+from p4_train_temporal_cnn import ExpandedTemporalCNN, TemporalCNN
 
 MODEL_PATH = ROOT / "checkpoints" / "best_mlp.pth"
 LABEL_PATH = ROOT / "data" / "dataset" / "labels.json"
-
-# Change this to the keypoint file you want to test
-INPUT_PATH = ROOT / "data" / "test_keypoints" / "forehand" / "Fonseca_side_view_practice_session.npz"
 
 BATCH_SIZE = 256
 
@@ -58,7 +57,8 @@ def predict_probabilities(
 
 def main():
     parser = argparse.ArgumentParser(description="Predict action from pose NPZ")
-    parser.add_argument("--input", type=Path, default=INPUT_PATH)
+    parser.add_argument("--input", type=Path, required=True)
+    parser.add_argument("--checkpoint", type=Path, default=MODEL_PATH, help="Model checkpoint from p4")
     parser.add_argument("--no-vis", action="store_true", help="Predict/export without starting viewer")
     args = parser.parse_args()
     input_path = args.input
@@ -74,7 +74,7 @@ def main():
     id_to_label = {v: k for k, v in labels.items()}
 
     # Load trained model
-    checkpoint = torch.load(MODEL_PATH, map_location=device, weights_only=True)
+    checkpoint = torch.load(args.checkpoint, map_location=device, weights_only=True)
     if "state_dict" in checkpoint:
         if checkpoint["labels"] != labels:
             raise ValueError("Checkpoint labels differ from dataset; retrain or restore matching labels.json")
@@ -83,7 +83,11 @@ def main():
     else:
         metadata, state_dict = {}, checkpoint
     validate_metadata(metadata)
-    model = ActionMLP(num_classes=len(labels)).to(device)
+    architecture = metadata.get("architecture", "mlp")
+    models = {"mlp": ActionMLP, "temporal_cnn": TemporalCNN, "temporal_cnn_expanded": ExpandedTemporalCNN}
+    if architecture not in models:
+        raise ValueError(f"Unknown checkpoint architecture: {architecture}")
+    model = models[architecture](num_classes=len(labels)).to(device)
     model.load_state_dict(
         state_dict
     )
@@ -91,12 +95,18 @@ def main():
 
     # Load and prepare input
     motion, frame_ids, visibility, fps = load_pose(input_path)
-    if "fps" in metadata and not np.isclose(fps, metadata["fps"], atol=0.1, rtol=0):
-        raise ValueError(f"Input FPS {fps} differs from training FPS {metadata['fps']}")
     model_motion = motion
+    sigma = metadata.get("smoothing_sigma_ms")
+    with np.load(input_path, allow_pickle=False) as archive:
+        applied_sigma = float(archive["smoothing_sigma_ms"]) if "smoothing_sigma_ms" in archive else None
+    if sigma is not None:
+        if applied_sigma is None:
+            model_motion = smooth_motion(motion, frame_ids, fps, sigma)
+        elif applied_sigma != sigma:
+            raise ValueError("Input smoothing differs from checkpoint. Supply the raw keypoints.")
     if metadata.get("height_correction") == HEIGHT_CORRECTION:
-        model_motion = create_height_corrected_target(motion)
-    sequences = create_sequences(model_motion, frame_ids)
+        model_motion = create_height_corrected_target(model_motion)
+    sequences = create_sequences(model_motion, frame_ids, fps, metadata.get("fps", fps))
     if len(sequences) == 0:
         raise ValueError(f"No continuous {SEQ_LENGTH}-frame pose sequence found")
 

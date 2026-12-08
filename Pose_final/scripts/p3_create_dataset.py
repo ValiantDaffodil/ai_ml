@@ -1,136 +1,72 @@
-"""Build reproducible train/validation splits from eligible, separate videos."""
-from pathlib import Path
+"""Build four-class motion windows using the official UCF101 recognition split."""
+import argparse
+from collections import Counter
 import json
-from pose_data import HEIGHT_CORRECTION, SEQ_LENGTH, STRIDE, load_pose, create_sequences
+from pathlib import Path
+
 import numpy as np
-ROOT = Path(__file__).resolve().parent.parent
-INPUT_DIR = ROOT / "data" / "processed"
+
+from pose_data import HEIGHT_CORRECTION, SEQ_LENGTH, STRIDE, create_sequences, load_pose
+from ucf101 import CLASSES, RAW, ROOT, SMOOTHED, video_splits
+
 OUTPUT_DIR = ROOT / "data" / "dataset"
-
-VAL_RATIO = 0.2
-SEED = 42
+TARGET_FPS = 25.0
 
 
-def split_video_paths(paths, rng):
-    """Split by video to keep overlapping windows out of the other split."""
-    if not 0 < VAL_RATIO < 1:
-        raise ValueError("VAL_RATIO must be between 0 and 1")
-    paths = list(paths)
-    rng.shuffle(paths)
+def build_dataset(fold=1, include_extra=False):
+    labels = {label: index for index, label in enumerate(CLASSES)}
+    inputs = {split: [] for split in ("train", "val", "test")}
+    targets = {split: [] for split in inputs}
+    manifest = []
+    sigma = None
+    jobs = [(SMOOTHED / "ucf101" / path.parent / f"{path.stem}_smoothed.npz",
+             path.parent.name, split, path.as_posix())
+            for path, split in video_splits(fold).items()]
+    for label in (CLASSES if include_extra else ()):
+        jobs.extend((path, label, "train", f"extra/{label}/{path.name}")
+                    for path in sorted((SMOOTHED / label).glob("*_smoothed.npz")))
 
-    if len(paths) < 2:
-        raise ValueError(
-            "Each class needs at least two videos "
-            "for train/validation splitting."
-        )
+    for path, label, split, source in jobs:
+        record = dict(source=source, label=label, split=split, windows=0)
+        manifest.append(record)
+        if not path.exists():
+            if (RAW / Path(source).with_suffix(".no_pose")).exists():
+                record["status"] = "no_pose"
+                continue
+            raise FileNotFoundError(f"Missing smoothed pose: {path}. Run extraction and p2 first.")
+        with np.load(path, allow_pickle=False) as archive:
+            clip_sigma = float(archive["smoothing_sigma_ms"])
+        if sigma is None:
+            sigma = clip_sigma
+        if clip_sigma != sigma:
+            raise ValueError(f"Inconsistent smoothing strength: {path}")
 
-    n_val = max(1, round(len(paths) * VAL_RATIO))
-    n_val = min(n_val, len(paths) - 1)
+        motion, ids, _, fps = load_pose(path)
+        windows = create_sequences(motion, ids, fps, TARGET_FPS)
+        record["windows"] = len(windows)
+        record["status"] = "used" if len(windows) else "too_short_or_gapped"
+        if len(windows):
+            inputs[split].append(windows)
+            targets[split].extend([labels[label]] * len(windows))
 
-    return paths[n_val:], paths[:n_val]
-
-
-def build_dataset():
-    rng = np.random.default_rng(SEED)
-
-    if not INPUT_DIR.is_dir():
-        raise FileNotFoundError(f"Processed pose directory not found: {INPUT_DIR}. Run p2 first.")
-
-    class_dirs = sorted(
-        p for p in INPUT_DIR.iterdir() if p.is_dir()
-    )
-
-    if not class_dirs:
-        raise RuntimeError(f"No class folders found: {INPUT_DIR}")
-
-    labels = {
-        class_dir.name: i
-        for i, class_dir in enumerate(class_dirs)
-    }
-
-    x_train, y_train = [], []
-    x_val, y_val = [], []
-
-    dataset_fps = None
-    if len(class_dirs) < 2:
-        raise ValueError("Action classification needs at least two class folders")
-    for class_dir in class_dirs:
-        label = labels[class_dir.name]
-        paths = sorted(class_dir.glob("*_target.npz"))
-        if not paths:
-            raise ValueError(f"No *_target.npz files in {class_dir}. Run p2 first.")
-
-        # Filter before splitting: short/gapped videos must not occupy a split's
-        # only slot when there are enough usable videos in the same class.
-        sequences_by_path = {}
-        for path in paths:
-            motion, frame_ids, _, fps = load_pose(path)
-            if dataset_fps is None:
-                dataset_fps = fps
-            elif not np.isclose(fps, dataset_fps, atol=0.1, rtol=0):
-                raise ValueError(f"Mixed FPS: {path} has {fps}, expected {dataset_fps}. Resample source videos first.")
-            sequences = create_sequences(motion, frame_ids)
-            if len(sequences):
-                sequences_by_path[path] = sequences
-            else:
-                print(f"  Skipped (no continuous {SEQ_LENGTH}-frame sequence): {path}")
-        if len(sequences_by_path) < 2:
-            raise ValueError(f"{class_dir.name}: need at least two videos with continuous {SEQ_LENGTH}-frame sequences")
-        train_paths, val_paths = split_video_paths(sequences_by_path, rng)
-
-        print(f"\nClass: {class_dir.name}")
-        print(f"  Train videos: {len(train_paths)}")
-        print(f"  Val videos:   {len(val_paths)}")
-
-        for split, selected_paths in [
-            ("train", train_paths),
-            ("val", val_paths),
-        ]:
-            for path in selected_paths:
-                sequences = sequences_by_path[path]
-                if split == "train":
-                    x_train.append(sequences)
-                    y_train.extend([label] * len(sequences))
-                else:
-                    x_val.append(sequences)
-                    y_val.extend([label] * len(sequences))
-
-    if not x_train or not x_val:
-        raise RuntimeError(
-            "No valid training or validation sequences were created."
-        )
-
-    if set(y_train) != set(labels.values()) or set(y_val) != set(labels.values()):
-        raise ValueError("Every class needs a continuous 30-frame sequence in both splits")
-
-    x_train = np.concatenate(x_train)
-    x_val = np.concatenate(x_val)
-    y_train = np.asarray(y_train, dtype=np.int64)
-    y_val = np.asarray(y_val, dtype=np.int64)
-
+    for split in inputs:
+        videos = Counter(r["label"] for r in manifest if r["split"] == split and r["windows"])
+        if any(videos[label] < (5 if split == "train" else 1) for label in labels):
+            raise ValueError(f"Insufficient usable videos in {split}: {videos}")
+        print(split, dict(videos), "windows:", len(targets[split]))
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    np.save(OUTPUT_DIR / "x_train.npy", x_train)
-    np.save(OUTPUT_DIR / "y_train.npy", y_train)
-    np.save(OUTPUT_DIR / "x_val.npy", x_val)
-    np.save(OUTPUT_DIR / "y_val.npy", y_val)
-
-    with open(OUTPUT_DIR / "metadata.json", "w", encoding="utf-8") as f:
-        json.dump({
-            "fps": dataset_fps,
-            "seq_length": SEQ_LENGTH,
-            "stride": STRIDE,
-            "height_correction": HEIGHT_CORRECTION,
-        }, f)
-    with open(OUTPUT_DIR / "labels.json", "w", encoding="utf-8") as f:
-        json.dump(labels, f, indent=2, ensure_ascii=False)
-
-    print("\nDataset created successfully!")
-    print("x_train:", x_train.shape)
-    print("y_train:", y_train.shape)
-    print("x_val:  ", x_val.shape)
-    print("y_val:  ", y_val.shape)
-    print("Labels: ", labels)
+    for split in inputs:
+        np.save(OUTPUT_DIR / f"x_{split}.npy", np.concatenate(inputs[split]))
+        np.save(OUTPUT_DIR / f"y_{split}.npy", np.asarray(targets[split], dtype=np.int64))
+    metadata = dict(fold=fold, fps=TARGET_FPS, seq_length=SEQ_LENGTH, stride=STRIDE,
+                    height_correction=HEIGHT_CORRECTION, smoothing_sigma_ms=sigma)
+    for name, value in (("labels", labels), ("metadata", metadata), ("clips", manifest)):
+        (OUTPUT_DIR / f"{name}.json").write_text(json.dumps(value, indent=2), encoding="utf-8")
 
 
 if __name__ == "__main__":
-    build_dataset()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--fold", type=int, choices=(1, 2, 3), default=1)
+    parser.add_argument("--include-extra", action="store_true", help="Add smoothed local/YouTube clips to training")
+    args = parser.parse_args()
+    build_dataset(args.fold, args.include_extra)

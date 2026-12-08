@@ -5,3 +5,10 @@ pandas==3.1.0
 pytubefix==11.2.1
 torch==2.15.0
 viser==1.1.1
+yt-dlp[default]==2026.12.6
+
+
+## External programs for downloading YouTube clips: ffmpeg and ffprobe
+## Local dataset:
+## UCF101 - Action Recognition Data Set
+## https://www.crcv.ucf.edu/data/UCF101/UCF101.rar

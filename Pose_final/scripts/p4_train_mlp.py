@@ -20,7 +20,7 @@ LEARNING_RATE = 0.001
 
 
 class ActionMLP(nn.Module):
-    def __init__(self, input_size=SEQ_LENGTH * FEATURE_COUNT, num_classes=2):
+    def __init__(self, input_size=SEQ_LENGTH * FEATURE_COUNT, num_classes=4):
         super().__init__()
 
         self.network = nn.Sequential(
@@ -100,11 +100,13 @@ def run_epoch(model, loader, criterion, device, optimizer=None):
     return total_loss / count, correct / count
 
 
-def main():
+def train_classifier(model_class, architecture):
     if EPOCHS < 1 or BATCH_SIZE < 1 or not np.isfinite(LEARNING_RATE) or LEARNING_RATE <= 0:
         raise ValueError("Epochs, batch size and learning rate must be positive")
     torch.manual_seed(42)
     splits, labels, metadata = load_training_data(DATA_DIR)
+    metadata = {**metadata, "architecture": architecture}
+    checkpoint_path = MODEL_DIR / f"best_{architecture}.pth"
     (x_train, y_train), (x_val, y_val) = splits
 
     device = torch.device(
@@ -127,7 +129,7 @@ def main():
     )
 
     MODEL_DIR.mkdir(parents=True, exist_ok=True)
-    model = ActionMLP(num_classes=len(labels)).to(device)
+    model = model_class(num_classes=len(labels)).to(device)
 
     criterion = nn.CrossEntropyLoss()
     optimizer = torch.optim.Adam(
@@ -153,10 +155,43 @@ def main():
         if val_acc > best_val_acc:
             best_val_acc = val_acc
 
-            save_checkpoint(MODEL_DIR / "best_mlp.pth", model, labels, metadata)
+            save_checkpoint(checkpoint_path, model, labels, metadata)
+
+    # Select the checkpoint using validation, then evaluate the held-out clips.
+    if "fold" in metadata:
+        checkpoint = torch.load(checkpoint_path, map_location=device, weights_only=True)
+        model.load_state_dict(checkpoint["state_dict"])
+        model.eval()
+        x_test = np.load(DATA_DIR / "x_test.npy", mmap_mode="r")
+        y_test = np.load(DATA_DIR / "y_test.npy")
+        records = json.loads((DATA_DIR / "clips.json").read_text(encoding="utf-8"))
+        offset = 0
+        confusion = np.zeros((len(labels), len(labels)), dtype=int)
+        with torch.inference_mode():
+            for record in records:
+                count = record["windows"]
+                if record["split"] != "test" or not count:
+                    continue
+                truth = labels[record["label"]]
+                stop = offset + count
+                if stop > len(x_test) or not np.all(y_test[offset:stop] == truth):
+                    raise ValueError("Test windows disagree with clip manifest")
+                inputs = torch.from_numpy(x_test[offset:stop].copy()).to(device)
+                predicted = model(inputs).softmax(dim=1).mean(dim=0).argmax().item()
+                confusion[truth, predicted] += 1
+                offset = stop
+        if offset != len(x_test) or offset != len(y_test) or not offset:
+            raise ValueError("Incomplete test clip manifest")
+        print("Test video confusion matrix (rows=true, columns=predicted):", list(labels))
+        print(confusion)
+        print(f"Test video accuracy: {confusion.trace()}/{confusion.sum()} = {confusion.trace()/confusion.sum():.3f}")
 
     print("\nTraining completed.")
     print(f"Best validation accuracy: {best_val_acc:.3f}")
+
+
+def main():
+    train_classifier(ActionMLP, "mlp")
 
 
 if __name__ == "__main__":

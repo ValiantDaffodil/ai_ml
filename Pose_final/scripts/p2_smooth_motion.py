@@ -81,7 +81,10 @@ def main():
 
         rows = pose_rows(target, frame_ids, visibility)
         archive = output_dir / f"{stem}.npz"
-        np.savez_compressed(archive, data=rows, fps=fps, smoothing_sigma_ms=args.sigma_ms)
+        with np.load(path, allow_pickle=False) as source:
+            total_frames = int(source["total_frames"]) if "total_frames" in source else int(frame_ids[-1]) + 1
+        np.savez_compressed(archive, data=rows, fps=fps, total_frames=total_frames,
+                            smoothing_sigma_ms=args.sigma_ms)
         print(f"Saved smoothed motion: {archive}")
 
 

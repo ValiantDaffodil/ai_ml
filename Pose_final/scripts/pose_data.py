@@ -99,11 +99,18 @@ def create_height_corrected_target(raw_seq):
     return seq
 
 
-def create_sequences(motion, frame_ids=None):
+def create_sequences(motion, frame_ids=None, fps=30.0, target_fps=30.0):
     motion, ids = validate_motion(motion, frame_ids)
     boundaries = np.r_[0, np.flatnonzero(np.diff(ids) != 1) + 1, len(motion)]
     clips = []
     for begin, end in zip(boundaries[:-1], boundaries[1:]):
-        for start in range(begin, end - SEQ_LENGTH + 1, STRIDE):
-            clips.append(motion[start:start + SEQ_LENGTH].reshape(SEQ_LENGTH, 99))
+        segment = motion[begin:end]
+        if len(segment) and not np.isclose(fps, target_fps, rtol=0, atol=1e-6):
+            count = int(np.floor((len(segment) - 1) * target_fps / fps)) + 1
+            positions = np.minimum(np.arange(count) * fps / target_fps, len(segment) - 1)
+            left = positions.astype(np.int64)
+            alpha = (positions - left)[:, None, None]
+            segment = segment[left] * (1 - alpha) + segment[np.minimum(left + 1, len(segment) - 1)] * alpha
+        for start in range(0, len(segment) - SEQ_LENGTH + 1, STRIDE):
+            clips.append(segment[start:start + SEQ_LENGTH].reshape(SEQ_LENGTH, FEATURE_COUNT))
     return np.asarray(clips, dtype=np.float32).reshape(-1, SEQ_LENGTH, 99)

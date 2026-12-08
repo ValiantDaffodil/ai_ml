@@ -1,11 +1,10 @@
-﻿"""Extract world landmarks with MediaPipe Tasks (VIDEO mode)."""
+"""Extract world landmarks with MediaPipe Tasks (VIDEO mode)."""
 import argparse
 import csv
 from pathlib import Path
 import re
 from tempfile import NamedTemporaryFile
 from urllib.request import urlopen
-import warnings
 
 import cv2
 import mediapipe as mp
@@ -116,11 +115,6 @@ def extract_3d_keypoints(
         fps = cap.get(cv2.CAP_PROP_FPS)
         if not np.isfinite(fps) or fps <= 0:
             raise ValueError("Video has no valid FPS")
-        if not np.isclose(fps, 30, atol=0.1):
-            warnings.warn(
-                f"Source FPS is {fps:g}. Use consistent FPS for training/test videos.",
-                stacklevel=2,
-            )
         # Python handles Unicode paths; avoid MediaPipe's native Windows file loader.
         model_data = ensure_model(model_path).read_bytes()
         options = mp.tasks.vision.PoseLandmarkerOptions(
@@ -188,7 +182,7 @@ def main():
     source.add_argument("--url", action="append", help="YouTube URL; repeat for multiple videos")
     source.add_argument("--video", type=Path, help="Local video")
     source.add_argument("--video-list", type=Path, help="UTF-8 CSV with source,label columns")
-    parser.add_argument("--label", help="Class folder for --video or --url, e.g. forehand")
+    parser.add_argument("--label", help="Class folder for --video or --url, e.g. PushUps")
     parser.add_argument("--split", choices=("train", "test"), default="train")
     parser.add_argument("--model", type=Path, default=MODEL_PATH)
     args = parser.parse_args()
