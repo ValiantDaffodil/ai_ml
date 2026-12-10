@@ -29,13 +29,18 @@ def build_dataset(fold=1, include_extra=False):
     for path, label, split, source in jobs:
         record = dict(source=source, label=label, split=split, windows=0)
         manifest.append(record)
-        if not path.exists():
-            if (RAW / Path(source).with_suffix(".no_pose")).exists():
+        if not source.startswith("extra/"):
+            raw = RAW / Path(source).with_suffix(".npz")
+            marker = raw.with_suffix(".no_pose")
+            if marker.is_file() and (not raw.exists() or marker.stat().st_mtime_ns >= raw.stat().st_mtime_ns):
                 record["status"] = "no_pose"
                 continue
+        if not path.exists():
             raise FileNotFoundError(f"Missing smoothed pose: {path}. Run extraction and p2 first.")
         with np.load(path, allow_pickle=False) as archive:
             clip_sigma = float(archive["smoothing_sigma_ms"])
+        if not np.isfinite(clip_sigma) or clip_sigma <= 0:
+            raise ValueError(f"Invalid smoothing strength: {path}")
         if sigma is None:
             sigma = clip_sigma
         if clip_sigma != sigma:

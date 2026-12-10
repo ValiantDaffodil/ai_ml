@@ -25,11 +25,11 @@ def validate_metadata(metadata):
                           ("height_correction", HEIGHT_CORRECTION)):
         if key in metadata and metadata[key] != expected:
             raise ValueError(f"Unsupported {key}: {metadata[key]!r}; expected {expected!r}")
-    if "fps" in metadata:
-        fps = metadata["fps"]
-        if (isinstance(fps, bool) or not isinstance(fps, (int, float))
-                or not np.isfinite(fps) or fps <= 0):
-            raise ValueError("Metadata FPS must be finite and positive")
+    for key in ("fps", "smoothing_sigma_ms"):
+        if key in metadata:
+            value = metadata[key]
+            if type(value) not in (int, float) or not np.isfinite(value) or value <= 0:
+                raise ValueError(f"Metadata {key} must be finite and positive")
 
 
 def validate_motion(motion, frame_ids=None):
@@ -84,10 +84,6 @@ def load_pose(npz_path):
     return grouped[:, :, 2:5].astype(np.float32), ids.astype(np.int64), grouped[:, :, 5].astype(np.float32), fps
 
 
-def load_raw_keypoints(npz_path):
-    return load_pose(npz_path)[0]
-
-
 def create_height_corrected_target(raw_seq):
     """Set the lower foot to y=0 in each frame and clamp negative heights."""
     seq, _ = validate_motion(raw_seq)
@@ -113,4 +109,4 @@ def create_sequences(motion, frame_ids=None, fps=30.0, target_fps=30.0):
             segment = segment[left] * (1 - alpha) + segment[np.minimum(left + 1, len(segment) - 1)] * alpha
         for start in range(0, len(segment) - SEQ_LENGTH + 1, STRIDE):
             clips.append(segment[start:start + SEQ_LENGTH].reshape(SEQ_LENGTH, FEATURE_COUNT))
-    return np.asarray(clips, dtype=np.float32).reshape(-1, SEQ_LENGTH, 99)
+    return np.asarray(clips, dtype=np.float32).reshape(-1, SEQ_LENGTH, FEATURE_COUNT)

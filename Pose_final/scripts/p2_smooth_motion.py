@@ -1,16 +1,26 @@
-"""Smooth pose jitter within continuous frame runs and export the corrected motion."""
+"""Correct pose height, optionally smooth motion, and export NPY, NPZ and Unity CSV."""
 
 import argparse
 from pathlib import Path
 
 import numpy as np
+import pandas as pd
 
-from p2_post_processing import RAW_KEYPOINTS_DIR, ROOT, export_unity_csv
 from pose_data import create_height_corrected_target, load_pose, pose_rows, validate_motion
 
 
+ROOT = Path(__file__).resolve().parents[1]
+RAW_KEYPOINTS_DIR = ROOT / "data" / "raw_keypoints"
 OUT_DIR = ROOT / "data" / "processed_smoothed"
 DEFAULT_SIGMA_MS = 50.0
+
+
+def export_unity_csv(motion, output_path, frame_ids=None, visibility=None):
+    rows = pose_rows(motion, frame_ids, visibility)
+    frame = pd.DataFrame(rows, columns=["frame", "landmark", "x", "y", "z", "visibility"])
+    path = Path(output_path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    frame.astype({"frame": np.int64, "landmark": np.int64}).to_csv(path, index=False)
 
 
 def smooth_motion(motion, frame_ids, fps, sigma_ms=DEFAULT_SIGMA_MS):
@@ -52,16 +62,20 @@ def smooth_motion(motion, frame_ids, fps, sigma_ms=DEFAULT_SIGMA_MS):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input-dir", type=Path, default=RAW_KEYPOINTS_DIR)
-    parser.add_argument("--output-dir", type=Path, default=OUT_DIR)
-    parser.add_argument("--sigma-ms", type=float, default=DEFAULT_SIGMA_MS,
-                        help="Gaussian smoothing strength in milliseconds (default: %(default)s)")
+    parser.add_argument("--output-dir", type=Path)
+    parser.add_argument("--vis", action="store_true", help="Preview the last processed archive")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--height-only", action="store_true", help="Export raw and height-corrected poses")
+    mode.add_argument("--sigma-ms", type=float, default=DEFAULT_SIGMA_MS,
+                      help="Gaussian smoothing strength in milliseconds (default: %(default)s)")
     args = parser.parse_args()
     input_dir: Path = args.input_dir
     if not np.isfinite(args.sigma_ms) or args.sigma_ms <= 0:
         parser.error("--sigma-ms must be finite and positive")
     if not input_dir.is_dir():
         raise FileNotFoundError(f"Raw keypoint directory not found: {input_dir}")
-    if args.output_dir.resolve().is_relative_to(input_dir.resolve()):
+    output_root = args.output_dir or (ROOT / "data" / "processed" if args.height_only else OUT_DIR)
+    if output_root.resolve().is_relative_to(input_dir.resolve()):
         parser.error("--output-dir must be outside --input-dir")
 
     paths = sorted(input_dir.rglob("*.npz"))
@@ -70,12 +84,17 @@ def main():
 
     for path in paths:
         motion, frame_ids, visibility, fps = load_pose(path)
-        smoothed = smooth_motion(motion, frame_ids, fps, args.sigma_ms)
-        target = create_height_corrected_target(smoothed)
-
-        output_dir = args.output_dir / path.relative_to(input_dir).parent
+        output_dir = output_root / path.relative_to(input_dir).parent
         output_dir.mkdir(parents=True, exist_ok=True)
-        stem = f"{path.stem}_smoothed"
+        metadata = {}
+        if args.height_only:
+            np.save(output_dir / f"{path.stem}_raw.npy", motion)
+            stem = f"{path.stem}_target"
+        else:
+            motion = smooth_motion(motion, frame_ids, fps, args.sigma_ms)
+            stem = f"{path.stem}_smoothed"
+            metadata["smoothing_sigma_ms"] = args.sigma_ms
+        target = create_height_corrected_target(motion)
         np.save(output_dir / f"{stem}.npy", target)
         export_unity_csv(target, output_dir / f"{stem}.csv", frame_ids, visibility)
 
@@ -83,9 +102,11 @@ def main():
         archive = output_dir / f"{stem}.npz"
         with np.load(path, allow_pickle=False) as source:
             total_frames = int(source["total_frames"]) if "total_frames" in source else int(frame_ids[-1]) + 1
-        np.savez_compressed(archive, data=rows, fps=fps, total_frames=total_frames,
-                            smoothing_sigma_ms=args.sigma_ms)
-        print(f"Saved smoothed motion: {archive}")
+        np.savez_compressed(archive, data=rows, fps=fps, total_frames=total_frames, **metadata)
+        print(f"Saved processed motion: {archive}")
+        if args.vis and path == paths[-1]:
+            from test_view_keypoints import view_pose
+            view_pose(archive)
 
 
 if __name__ == "__main__":

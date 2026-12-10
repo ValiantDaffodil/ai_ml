@@ -18,42 +18,14 @@ from pose_data import (
     HEIGHT_CORRECTION, SEQ_LENGTH, create_height_corrected_target,
     load_pose, create_sequences, validate_labels, validate_metadata,
 )
-from p2_post_processing import export_unity_csv
-from p2_smooth_motion import smooth_motion
+from p2_smooth_motion import export_unity_csv, smooth_motion
 
 # Import the same model used during training
-from p4_train_mlp import ActionMLP
-from p4_train_temporal_cnn import ExpandedTemporalCNN, TemporalCNN
+from pose_training import predict_probabilities
+from p4_train_temporal_cnn import ExpandedTemporalCNN
 
-MODEL_PATH = ROOT / "checkpoints" / "best_mlp.pth"
+MODEL_PATH = ROOT / "checkpoints" / "best_temporal_cnn_expanded_3conv.pth"
 LABEL_PATH = ROOT / "data" / "dataset" / "labels.json"
-
-BATCH_SIZE = 256
-
-
-def predict_probabilities(
-    model: torch.nn.Module,
-    sequences: np.ndarray,
-    device: torch.device,
-    batch_size: int = BATCH_SIZE,
-) -> torch.Tensor:
-    """Average each window equally, including the final partial batch."""
-    if batch_size < 1 or len(sequences) == 0:
-        raise ValueError("Prediction needs a positive batch size and nonempty sequences")
-    model.eval()
-    probability_sum = None
-    with torch.inference_mode():
-        for start in range(0, len(sequences), batch_size):
-            inputs = torch.from_numpy(sequences[start:start + batch_size]).to(device)
-            logits = model(inputs)
-            if not torch.isfinite(logits).all().item():
-                raise ValueError("Model produced non-finite prediction logits")
-            batch_sum = torch.softmax(logits, dim=1).to(device="cpu", dtype=torch.float64).sum(dim=0)
-            probability_sum = batch_sum if probability_sum is None else probability_sum + batch_sum
-    if probability_sum is None:
-        raise ValueError("No prediction batches were produced")
-    return probability_sum / len(sequences)
-
 
 def main():
     parser = argparse.ArgumentParser(description="Predict action from pose NPZ")
@@ -66,31 +38,30 @@ def main():
         "cuda" if torch.cuda.is_available() else "cpu"
     )
 
-    # Load class labels
-    with open(LABEL_PATH, "r", encoding="utf-8") as f:
-        labels = json.load(f)
-    validate_labels(labels)
-
-    id_to_label = {v: k for k, v in labels.items()}
-
-    # Load trained model
-    checkpoint = torch.load(args.checkpoint, map_location=device, weights_only=True)
+    checkpoint = torch.load(args.checkpoint, map_location="cpu", weights_only=True)
     if "state_dict" in checkpoint:
-        if checkpoint["labels"] != labels:
-            raise ValueError("Checkpoint labels differ from dataset; retrain or restore matching labels.json")
+        labels = checkpoint["labels"]
         metadata = checkpoint.get("metadata", {})
         state_dict = checkpoint["state_dict"]
     else:
+        labels = json.loads(LABEL_PATH.read_text(encoding="utf-8"))
         metadata, state_dict = {}, checkpoint
+    validate_labels(labels)
+    id_to_label = {v: k for k, v in labels.items()}
     validate_metadata(metadata)
     architecture = metadata.get("architecture", "mlp")
-    models = {"mlp": ActionMLP, "temporal_cnn": TemporalCNN, "temporal_cnn_expanded": ExpandedTemporalCNN}
-    if architecture not in models:
-        raise ValueError(f"Unknown checkpoint architecture: {architecture}")
-    model = models[architecture](num_classes=len(labels)).to(device)
-    model.load_state_dict(
-        state_dict
-    )
+    if architecture == "mlp":
+        from p4_train_mlp import ActionMLP
+        model = ActionMLP(num_classes=len(labels))
+    elif architecture in ("temporal_cnn_expanded", "temporal_cnn_expanded_3conv"):
+        model = ExpandedTemporalCNN(num_classes=len(labels))
+        if architecture == "temporal_cnn_expanded":
+            # Archived weights predate the last Conv/BatchNorm/ReLU block.
+            model.features = model.features[:6].append(model.features[-1])
+    else:
+        raise ValueError(f"Unsupported checkpoint architecture: {architecture}")
+    model.load_state_dict(state_dict)
+    model.to(device)
     model.eval()
 
     # Load and prepare input

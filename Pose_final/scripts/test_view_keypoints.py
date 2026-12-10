@@ -110,14 +110,7 @@ def play_pose(server: viser.ViserServer, path: Path, motion, frame_ids, fps, tot
         time.sleep(min(0.02, 0.5 / fps))
 
 
-def main():
-    try:
-        path = choose_pose_file()
-    except (EOFError, KeyboardInterrupt):
-        return
-    if path is None:
-        return
-
+def view_pose(path: Path):
     try:
         motion, frame_ids, _, fps = load_pose(path)
         total_frames = int(frame_ids[-1]) + 1
@@ -138,6 +131,16 @@ def main():
         pass
     finally:
         server.stop()
+
+
+def main():
+    try:
+        path = choose_pose_file()
+    except (EOFError, KeyboardInterrupt):
+        return
+    if path is None:
+        return
+    view_pose(path)
 
 
 if __name__ == "__main__":

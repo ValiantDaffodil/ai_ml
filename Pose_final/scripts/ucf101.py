@@ -18,6 +18,7 @@ def video_splits(fold=1):
     if fold not in (1, 2, 3):
         raise ValueError("Expected UCF101 fold 1, 2 or 3")
     splits = {}
+    missing = 0
     groups = defaultdict(set)
     with ZipFile(SPLITS) as archive:
         for partition in ("train", "test"):
@@ -28,8 +29,11 @@ def video_splits(fold=1):
                 if label not in CLASSES:
                     continue
                 match = re.fullmatch(rf"v_{label}_g(\d+)_c\d+", path.stem)
-                if not match or path in splits or not (VIDEOS / path).is_file():
-                    raise ValueError(f"Missing, duplicate or invalid clip: {path}")
+                if not match or path in splits:
+                    raise ValueError(f"Duplicate or invalid clip: {path}")
+                if not (VIDEOS / path).is_file():
+                    missing += 1
+                    continue
                 splits[path] = partition
                 groups[label, partition].add(match[1])
     for label in CLASSES:
@@ -40,4 +44,6 @@ def video_splits(fold=1):
         for path in splits:
             if path.parent.name == label and path.stem.split("_")[-2][1:] in val:
                 splits[path] = "val"
+    if missing:
+        print(f"Using {len(splits)} local UCF101 clips; {missing} listed clips are absent.")
     return splits
