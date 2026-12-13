@@ -17,11 +17,14 @@ def validate_labels(labels):
         raise ValueError("Need at least two named classes with contiguous integer label IDs")
 
 
-def validate_metadata(metadata):
+def validate_metadata(metadata, supported_lengths=(SEQ_LENGTH,)):
     """Accept legacy missing metadata; reject incompatible declared preprocessing."""
     if not isinstance(metadata, dict):
         raise ValueError("Pose metadata must be an object")
-    for key, expected in (("seq_length", SEQ_LENGTH), ("stride", STRIDE),
+    length = metadata.get("seq_length", SEQ_LENGTH)
+    if type(length) is not int or length not in supported_lengths:
+        raise ValueError(f"Unsupported seq_length: {length!r}")
+    for key, expected in (("stride", STRIDE),
                           ("height_correction", HEIGHT_CORRECTION)):
         if key in metadata and metadata[key] != expected:
             raise ValueError(f"Unsupported {key}: {metadata[key]!r}; expected {expected!r}")
@@ -95,8 +98,10 @@ def create_height_corrected_target(raw_seq):
     return seq
 
 
-def create_sequences(motion, frame_ids=None, fps=30.0, target_fps=30.0):
+def create_sequences(motion, frame_ids=None, fps=30.0, target_fps=30.0, seq_length=SEQ_LENGTH):
     motion, ids = validate_motion(motion, frame_ids)
+    if type(seq_length) is not int or seq_length < 1:
+        raise ValueError("Window length must be a positive integer")
     boundaries = np.r_[0, np.flatnonzero(np.diff(ids) != 1) + 1, len(motion)]
     clips = []
     for begin, end in zip(boundaries[:-1], boundaries[1:]):
@@ -107,6 +112,6 @@ def create_sequences(motion, frame_ids=None, fps=30.0, target_fps=30.0):
             left = positions.astype(np.int64)
             alpha = (positions - left)[:, None, None]
             segment = segment[left] * (1 - alpha) + segment[np.minimum(left + 1, len(segment) - 1)] * alpha
-        for start in range(0, len(segment) - SEQ_LENGTH + 1, STRIDE):
-            clips.append(segment[start:start + SEQ_LENGTH].reshape(SEQ_LENGTH, FEATURE_COUNT))
-    return np.asarray(clips, dtype=np.float32).reshape(-1, SEQ_LENGTH, FEATURE_COUNT)
+        for start in range(0, len(segment) - seq_length + 1, STRIDE):
+            clips.append(segment[start:start + seq_length].reshape(seq_length, FEATURE_COUNT))
+    return np.asarray(clips, dtype=np.float32).reshape(-1, seq_length, FEATURE_COUNT)

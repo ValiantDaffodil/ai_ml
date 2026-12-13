@@ -13,7 +13,7 @@ OUTPUT_DIR = ROOT / "data" / "dataset"
 TARGET_FPS = 25.0
 
 
-def build_dataset(fold=1, include_extra=False):
+def build_dataset(fold=1, include_extra=False, *, seq_length=SEQ_LENGTH, output_dir=OUTPUT_DIR):
     labels = {label: index for index, label in enumerate(CLASSES)}
     inputs = {split: [] for split in ("train", "val", "test")}
     targets = {split: [] for split in inputs}
@@ -47,7 +47,7 @@ def build_dataset(fold=1, include_extra=False):
             raise ValueError(f"Inconsistent smoothing strength: {path}")
 
         motion, ids, _, fps = load_pose(path)
-        windows = create_sequences(motion, ids, fps, TARGET_FPS)
+        windows = create_sequences(motion, ids, fps, TARGET_FPS, seq_length)
         record["windows"] = len(windows)
         record["status"] = "used" if len(windows) else "too_short_or_gapped"
         if len(windows):
@@ -59,14 +59,14 @@ def build_dataset(fold=1, include_extra=False):
         if any(videos[label] < (5 if split == "train" else 1) for label in labels):
             raise ValueError(f"Insufficient usable videos in {split}: {videos}")
         print(split, dict(videos), "windows:", len(targets[split]))
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    output_dir.mkdir(parents=True, exist_ok=True)
     for split in inputs:
-        np.save(OUTPUT_DIR / f"x_{split}.npy", np.concatenate(inputs[split]))
-        np.save(OUTPUT_DIR / f"y_{split}.npy", np.asarray(targets[split], dtype=np.int64))
-    metadata = dict(fold=fold, fps=TARGET_FPS, seq_length=SEQ_LENGTH, stride=STRIDE,
+        np.save(output_dir / f"x_{split}.npy", np.concatenate(inputs[split]))
+        np.save(output_dir / f"y_{split}.npy", np.asarray(targets[split], dtype=np.int64))
+    metadata = dict(fold=fold, fps=TARGET_FPS, seq_length=seq_length, stride=STRIDE,
                     height_correction=HEIGHT_CORRECTION, smoothing_sigma_ms=sigma)
     for name, value in (("labels", labels), ("metadata", metadata), ("clips", manifest)):
-        (OUTPUT_DIR / f"{name}.json").write_text(json.dumps(value, indent=2), encoding="utf-8")
+        (output_dir / f"{name}.json").write_text(json.dumps(value, indent=2), encoding="utf-8")
 
 
 if __name__ == "__main__":

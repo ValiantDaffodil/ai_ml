@@ -25,8 +25,7 @@ class ExpandedTemporalCNN(nn.Module):
         )
         self.classifier = nn.Sequential(
             nn.Flatten(),
-            nn.Linear(128 * 3, 256), nn.ReLU(), nn.Dropout(0.35),
-            nn.Linear(256, 128), nn.ReLU(), nn.Dropout(0.25),
+            nn.Linear(128 * 3, 128), nn.ReLU(), nn.Dropout(0.35),
             nn.Linear(128, num_classes),
         )
 

@@ -15,13 +15,16 @@ def source_splits(directory):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--frames", type=int, choices=(45, 60), default=45)
-    frames = parser.parse_args().frames
+    args = parser.parse_args()
+    frames = args.frames
     directory = ROOT / "results" / f"cnn_{frames}_window"
     data_dir = directory / "dataset"
     metadata = json.loads((DATA_DIR / "metadata.json").read_text(encoding="utf-8"))
     build_dataset(fold=metadata["fold"], seq_length=frames, output_dir=data_dir)
     if source_splits(DATA_DIR) != source_splits(data_dir):
         raise ValueError("Source clips or splits differ from the 30-frame baseline")
-    train_classifier(ExpandedTemporalCNN, "temporal_cnn_expanded_3conv_45frames", data_dir=data_dir,
+    directory = ROOT / "results" / f"cnn_{frames}_window_3conv_small_head"
+    model = ExpandedTemporalCNN
+    train_classifier(model, f"temporal_cnn_expanded_3conv", data_dir=data_dir,
                      seq_length=frames, checkpoint_path=directory / "best.pth",
                      report_path=directory / "evaluation.json")

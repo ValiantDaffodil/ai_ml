@@ -19,21 +19,21 @@ EPOCHS = 50
 LEARNING_RATE = 0.001
 
 
-def load_training_data(data_dir: Path):
+def load_training_data(data_dir: Path, seq_length=SEQ_LENGTH):
     """Validate arrays and preprocessing before allocating tensors or a model."""
     labels = json.loads((data_dir / "labels.json").read_text(encoding="utf-8"))
     validate_labels(labels)
     metadata_path = data_dir / "metadata.json"
     metadata = json.loads(metadata_path.read_text(encoding="utf-8")) if metadata_path.exists() else {}
-    validate_metadata(metadata)
+    validate_metadata(metadata, supported_lengths=(seq_length,))
     splits = []
     for split in ("train", "val"):
         inputs = np.load(data_dir / f"x_{split}.npy", allow_pickle=False)
         targets = np.load(data_dir / f"y_{split}.npy", allow_pickle=False)
-        if (inputs.ndim != 3 or inputs.shape[1:] != (SEQ_LENGTH, FEATURE_COUNT)
+        if (inputs.ndim != 3 or inputs.shape[1:] != (seq_length, FEATURE_COUNT)
                 or not len(inputs) or not np.issubdtype(inputs.dtype, np.number)
                 or np.iscomplexobj(inputs) or not np.isfinite(inputs).all()):
-            raise ValueError(f"{split}: expected nonempty finite (N, {SEQ_LENGTH}, {FEATURE_COUNT}) inputs")
+            raise ValueError(f"{split}: expected nonempty finite (N, {seq_length}, {FEATURE_COUNT}) inputs")
         inputs = inputs.astype(np.float32, copy=False)
         if not np.isfinite(inputs).all():
             raise ValueError(f"{split}: inputs exceed float32 range")
@@ -107,13 +107,44 @@ def run_epoch(model, loader, criterion, device, optimizer=None):
     return total_loss / count, correct / count
 
 
-def train_classifier(model_class, architecture):
+def evaluate_videos(model, inputs, targets, records, labels, split, device):
+    """Pool contiguous manifest windows per video, checking their counts and labels."""
+    if targets.shape != (len(inputs),):
+        raise ValueError(f"{split}: inputs and labels must have matching lengths")
+    predictions = {}
+    confusion = np.zeros((len(labels), len(labels)), dtype=int)
+    offset = 0
+    for record in records:
+        if record["split"] != split:
+            continue
+        count = record["windows"]
+        if type(count) is not int or count < 0:
+            raise ValueError(f"{split}: invalid window count")
+        if count == 0:
+            continue
+        truth = labels[record["label"]]
+        stop = offset + count
+        if stop > len(inputs) or not np.all(targets[offset:stop] == truth):
+            raise ValueError(f"{split}: window labels disagree with manifest")
+        predicted = predict_probabilities(model, inputs[offset:stop], device).argmax().item()
+        confusion[truth, predicted] += 1
+        predictions[record["source"]] = {"truth": truth, "predicted": predicted}
+        offset = stop
+    if offset != len(inputs) or not offset:
+        raise ValueError(f"{split}: incomplete clip manifest")
+    return confusion, predictions
+
+
+def train_classifier(model_class, architecture, *, data_dir=DATA_DIR, seq_length=SEQ_LENGTH,
+                     selection="window", checkpoint_path=None, report_path=None):
+    if selection not in ("window", "video"):
+        raise ValueError(f"Unsupported checkpoint selection: {selection}")
     if EPOCHS < 1 or BATCH_SIZE < 1 or not np.isfinite(LEARNING_RATE) or LEARNING_RATE <= 0:
         raise ValueError("Epochs, batch size and learning rate must be positive")
     torch.manual_seed(42)
-    splits, labels, metadata = load_training_data(DATA_DIR)
+    splits, labels, metadata = load_training_data(data_dir, seq_length)
     metadata = {**metadata, "architecture": architecture}
-    checkpoint_path = MODEL_DIR / f"best_{architecture}.pth"
+    checkpoint_path = checkpoint_path or MODEL_DIR / f"best_{architecture}.pth"
     (x_train, y_train), (x_val, y_val) = splits
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -124,13 +155,17 @@ def train_classifier(model_class, architecture):
     train_loader = DataLoader(train_dataset, batch_size=BATCH_SIZE, shuffle=True)
     val_loader = DataLoader(val_dataset, batch_size=BATCH_SIZE)
 
-    MODEL_DIR.mkdir(parents=True, exist_ok=True)
+    checkpoint_path.parent.mkdir(parents=True, exist_ok=True)
     model = model_class(num_classes=len(labels)).to(device)
 
     criterion = nn.CrossEntropyLoss()
     optimizer = torch.optim.Adam(model.parameters(), lr=LEARNING_RATE)
 
+    records = None
+    if "fold" in metadata or selection == "video":
+        records = json.loads((data_dir / "clips.json").read_text(encoding="utf-8"))
     best_val_acc = -1.0
+    best_epoch = None
 
     for epoch in range(EPOCHS):
         train_loss, train_acc = run_epoch(model, train_loader, criterion, device, optimizer)
@@ -144,39 +179,31 @@ def train_classifier(model_class, architecture):
             f"Val Acc: {val_acc:.3f}"
         )
 
-        if val_acc > best_val_acc:
-            best_val_acc = val_acc
+        score = val_acc
+        if selection == "video":
+            confusion, _ = evaluate_videos(model, x_val, y_val, records, labels, "val", device)
+            score = confusion.trace() / confusion.sum()
+            print(f"Validation videos: {confusion.trace()}/{confusion.sum()}")
+
+        if score > best_val_acc:
+            best_epoch = epoch + 1
+            best_val_acc = score
             save_checkpoint(checkpoint_path, model, labels, metadata)
 
     # Select the checkpoint using validation, then evaluate the held-out clips.
     if "fold" in metadata:
         checkpoint = torch.load(checkpoint_path, map_location=device, weights_only=True)
         model.load_state_dict(checkpoint["state_dict"])
-        x_test = np.load(DATA_DIR / "x_test.npy", mmap_mode="r")
-        y_test = np.load(DATA_DIR / "y_test.npy")
-        records = json.loads((DATA_DIR / "clips.json").read_text(encoding="utf-8"))
-        if y_test.shape != (len(x_test),):
-            raise ValueError("Test inputs and labels must have matching lengths")
-        offset = 0
-        confusion = np.zeros((len(labels), len(labels)), dtype=int)
-        for record in records:
-            count = record["windows"]
-            if record["split"] != "test":
-                continue
-            if type(count) is not int or count < 0:
-                raise ValueError("Invalid test window count in clip manifest")
-            if not count:
-                continue
-            truth = labels[record["label"]]
-            stop = offset + count
-            if stop > len(x_test) or not np.all(y_test[offset:stop] == truth):
-                raise ValueError("Test windows disagree with clip manifest")
-            probabilities = predict_probabilities(model, x_test[offset:stop], device)
-            predicted = probabilities.argmax().item()
-            confusion[truth, predicted] += 1
-            offset = stop
-        if offset != len(x_test) or not offset:
-            raise ValueError("Incomplete test clip manifest")
+        x_test = np.load(data_dir / "x_test.npy", mmap_mode="r")
+        y_test = np.load(data_dir / "y_test.npy")
+        confusion, predictions = evaluate_videos(model, x_test, y_test, records, labels, "test", device)
+        if report_path is not None:
+            val_confusion, _ = evaluate_videos(model, x_val, y_val, records, labels, "val", device)
+            report = dict(metadata=metadata, labels=labels, seed=42, epochs=EPOCHS,
+                          selection=selection, best_epoch=best_epoch, best_score=float(best_val_acc),
+                          validation_confusion=val_confusion.tolist(), test_confusion=confusion.tolist(),
+                          test_predictions=predictions)
+            report_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
         print("Test video confusion matrix (rows=true, columns=predicted):", sorted(labels, key=labels.get))
         print(confusion)
         print(f"Test video accuracy: {confusion.trace()}/{confusion.sum()} = {confusion.trace()/confusion.sum():.3f}")

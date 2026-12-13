@@ -48,8 +48,9 @@ def main():
         metadata, state_dict = {}, checkpoint
     validate_labels(labels)
     id_to_label = {v: k for k, v in labels.items()}
-    validate_metadata(metadata)
     architecture = metadata.get("architecture", "mlp")
+    validate_metadata(metadata, (SEQ_LENGTH, 45, 60) if architecture == "temporal_cnn_expanded_3conv" else (SEQ_LENGTH,))
+    seq_length = metadata.get("seq_length", SEQ_LENGTH)
     if architecture == "mlp":
         from p4_train_mlp import ActionMLP
         model = ActionMLP(num_classes=len(labels))
@@ -77,9 +78,9 @@ def main():
             raise ValueError("Input smoothing differs from checkpoint. Supply the raw keypoints.")
     if metadata.get("height_correction") == HEIGHT_CORRECTION:
         model_motion = create_height_corrected_target(model_motion)
-    sequences = create_sequences(model_motion, frame_ids, fps, metadata.get("fps", fps))
+    sequences = create_sequences(model_motion, frame_ids, fps, metadata.get("fps", fps), seq_length)
     if len(sequences) == 0:
-        raise ValueError(f"No continuous {SEQ_LENGTH}-frame pose sequence found")
+        raise ValueError(f"No continuous {seq_length}-frame pose sequence found")
 
     avg_probabilities = predict_probabilities(model, sequences, device)
 
