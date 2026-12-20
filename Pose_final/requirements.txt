@@ -1,14 +1,17 @@
+# Python 3.13.18
+# 관절 좌표 추출, 전처리, 학습 및 예측
 mediapipe==1.2.3
 numpy==2.5.4
 opencv-contrib-python==5.0.0.93
 pandas==3.1.0
-pytubefix==11.2.1
 torch==2.15.0
+
+# 3D 관절 좌표 시각화
 viser==1.1.1
+
+# YouTube 영상 다운로드 (p0, p1)
+# p0에서 사용하는 ffmpeg와 ffprobe는 활성 환경에 별도로 설치합니다.
+# conda install -c conda-forge ffmpeg
+pytubefix==11.2.1
 yt-dlp[default]==2026.12.6
-
-
-## External programs for downloading YouTube clips: ffmpeg and ffprobe
-## Local dataset:
-## UCF101 - Action Recognition Data Set
-## https://www.crcv.ucf.edu/data/UCF101/UCF101.rar
+nodejs-wheel-binaries==24.19.0
