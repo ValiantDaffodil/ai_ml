@@ -1,0 +1,8 @@
+{
+  "fold": 1,
+  "fps": 25.0,
+  "seq_length": 45,
+  "stride": 15,
+  "height_correction": "foot_ground_v1",
+  "smoothing_sigma_ms": 50.0
+}

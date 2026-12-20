@@ -1,0 +1,3061 @@
+[
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g08_c01.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g08_c02.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 4,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g08_c03.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g08_c04.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 3,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g09_c01.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 10,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g09_c02.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 10,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g09_c03.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 4,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g09_c04.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 5,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g09_c05.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 12,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g09_c06.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 14,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g09_c07.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 12,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g10_c01.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 8,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g10_c02.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 7,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g10_c03.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 7,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g10_c04.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 6,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g10_c05.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 7,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g11_c01.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g11_c02.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 3,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g11_c03.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g11_c04.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g12_c01.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 12,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g12_c02.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 6,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g12_c03.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 5,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g12_c04.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 9,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g13_c01.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 4,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g13_c02.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g13_c03.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 4,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g13_c04.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g14_c01.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 4,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g14_c02.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 4,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g14_c03.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 4,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g14_c04.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 4,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g15_c01.avi",
+    "label": "BodyWeightSquats",
+    "split": "val",
+    "windows": 6,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g15_c02.avi",
+    "label": "BodyWeightSquats",
+    "split": "val",
+    "windows": 5,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g15_c03.avi",
+    "label": "BodyWeightSquats",
+    "split": "val",
+    "windows": 6,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g15_c04.avi",
+    "label": "BodyWeightSquats",
+    "split": "val",
+    "windows": 5,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g16_c01.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g16_c02.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g16_c03.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g16_c04.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g17_c01.avi",
+    "label": "BodyWeightSquats",
+    "split": "val",
+    "windows": 9,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g17_c02.avi",
+    "label": "BodyWeightSquats",
+    "split": "val",
+    "windows": 8,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g17_c03.avi",
+    "label": "BodyWeightSquats",
+    "split": "val",
+    "windows": 8,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g17_c04.avi",
+    "label": "BodyWeightSquats",
+    "split": "val",
+    "windows": 6,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g18_c01.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 10,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g18_c02.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 11,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g18_c03.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 11,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g18_c04.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 11,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g19_c01.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 6,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g19_c02.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 4,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g19_c03.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 6,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g19_c04.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 4,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g20_c01.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 3,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g20_c02.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 8,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g20_c03.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 3,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g20_c04.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 7,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g20_c05.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 6,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g20_c06.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 8,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g21_c01.avi",
+    "label": "BodyWeightSquats",
+    "split": "val",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g21_c02.avi",
+    "label": "BodyWeightSquats",
+    "split": "val",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g21_c03.avi",
+    "label": "BodyWeightSquats",
+    "split": "val",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g21_c04.avi",
+    "label": "BodyWeightSquats",
+    "split": "val",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g22_c01.avi",
+    "label": "BodyWeightSquats",
+    "split": "val",
+    "windows": 3,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g22_c02.avi",
+    "label": "BodyWeightSquats",
+    "split": "val",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g22_c03.avi",
+    "label": "BodyWeightSquats",
+    "split": "val",
+    "windows": 6,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g22_c04.avi",
+    "label": "BodyWeightSquats",
+    "split": "val",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g23_c01.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g23_c02.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g23_c03.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g23_c04.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g24_c01.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 12,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g24_c02.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 11,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g24_c03.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 12,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g24_c04.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 12,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g24_c05.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g25_c01.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 3,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g25_c02.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 4,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g25_c03.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 4,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g25_c04.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 4,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g25_c05.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 4,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g25_c06.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 3,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g25_c07.avi",
+    "label": "BodyWeightSquats",
+    "split": "train",
+    "windows": 5,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g08_c01.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g08_c02.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g08_c03.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g08_c04.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g09_c01.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g09_c02.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g09_c03.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g09_c04.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g09_c05.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g09_c06.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g09_c07.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g10_c01.avi",
+    "label": "JumpingJack",
+    "split": "val",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g10_c02.avi",
+    "label": "JumpingJack",
+    "split": "val",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g10_c03.avi",
+    "label": "JumpingJack",
+    "split": "val",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g10_c04.avi",
+    "label": "JumpingJack",
+    "split": "val",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g10_c05.avi",
+    "label": "JumpingJack",
+    "split": "val",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g10_c06.avi",
+    "label": "JumpingJack",
+    "split": "val",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g11_c01.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g11_c02.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g11_c03.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g11_c04.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g12_c01.avi",
+    "label": "JumpingJack",
+    "split": "val",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g12_c02.avi",
+    "label": "JumpingJack",
+    "split": "val",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g12_c03.avi",
+    "label": "JumpingJack",
+    "split": "val",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g12_c04.avi",
+    "label": "JumpingJack",
+    "split": "val",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g13_c01.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 0,
+    "status": "no_pose"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g13_c02.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 3,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g13_c03.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g13_c04.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g13_c05.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g13_c06.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g13_c07.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g14_c01.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g14_c02.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g14_c03.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g14_c04.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g15_c01.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g15_c02.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g15_c03.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g15_c04.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g16_c01.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g16_c02.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g16_c03.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g16_c04.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g17_c01.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g17_c02.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g17_c03.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g17_c04.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g18_c01.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g18_c02.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g18_c03.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g18_c04.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g19_c01.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g19_c02.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g19_c03.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g19_c04.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g19_c05.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g19_c06.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g19_c07.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g20_c01.avi",
+    "label": "JumpingJack",
+    "split": "val",
+    "windows": 3,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g20_c02.avi",
+    "label": "JumpingJack",
+    "split": "val",
+    "windows": 3,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g20_c03.avi",
+    "label": "JumpingJack",
+    "split": "val",
+    "windows": 4,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g20_c04.avi",
+    "label": "JumpingJack",
+    "split": "val",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g21_c01.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g21_c02.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g21_c03.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g21_c04.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 4,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g22_c01.avi",
+    "label": "JumpingJack",
+    "split": "val",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g22_c02.avi",
+    "label": "JumpingJack",
+    "split": "val",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g22_c03.avi",
+    "label": "JumpingJack",
+    "split": "val",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g22_c04.avi",
+    "label": "JumpingJack",
+    "split": "val",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g23_c01.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g23_c02.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g23_c03.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g23_c04.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g24_c01.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g24_c02.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g24_c03.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g24_c04.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g25_c01.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g25_c02.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g25_c03.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g25_c04.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g25_c05.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g25_c06.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g25_c07.avi",
+    "label": "JumpingJack",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g08_c01.avi",
+    "label": "PullUps",
+    "split": "val",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g08_c02.avi",
+    "label": "PullUps",
+    "split": "val",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g08_c03.avi",
+    "label": "PullUps",
+    "split": "val",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g08_c04.avi",
+    "label": "PullUps",
+    "split": "val",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g09_c01.avi",
+    "label": "PullUps",
+    "split": "train",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g09_c02.avi",
+    "label": "PullUps",
+    "split": "train",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g09_c03.avi",
+    "label": "PullUps",
+    "split": "train",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g09_c04.avi",
+    "label": "PullUps",
+    "split": "train",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g10_c01.avi",
+    "label": "PullUps",
+    "split": "train",
+    "windows": 4,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g10_c02.avi",
+    "label": "PullUps",
+    "split": "train",
+    "windows": 6,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g10_c03.avi",
+    "label": "PullUps",
+    "split": "train",
+    "windows": 8,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g10_c04.avi",
+    "label": "PullUps",
+    "split": "train",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g11_c01.avi",
+    "label": "PullUps",
+    "split": "train",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g11_c02.avi",
+    "label": "PullUps",
+    "split": "train",
+    "windows": 3,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g11_c03.avi",
+    "label": "PullUps",
+    "split": "train",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g11_c04.avi",
+    "label": "PullUps",
+    "split": "train",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g12_c01.avi",
+    "label": "PullUps",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g12_c02.avi",
+    "label": "PullUps",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g12_c03.avi",
+    "label": "PullUps",
+    "split": "train",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "PullUps/v_PullUps_g12_c04.avi",
+    "label": "PullUps",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g13_c01.avi",
+    "label": "PullUps",
+    "split": "val",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "PullUps/v_PullUps_g13_c02.avi",
+    "label": "PullUps",
+    "split": "val",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "PullUps/v_PullUps_g13_c03.avi",
+    "label": "PullUps",
+    "split": "val",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g13_c04.avi",
+    "label": "PullUps",
+    "split": "val",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g14_c01.avi",
+    "label": "PullUps",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g14_c02.avi",
+    "label": "PullUps",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g14_c03.avi",
+    "label": "PullUps",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g14_c04.avi",
+    "label": "PullUps",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g15_c01.avi",
+    "label": "PullUps",
+    "split": "train",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "PullUps/v_PullUps_g15_c02.avi",
+    "label": "PullUps",
+    "split": "train",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "PullUps/v_PullUps_g15_c03.avi",
+    "label": "PullUps",
+    "split": "train",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "PullUps/v_PullUps_g15_c04.avi",
+    "label": "PullUps",
+    "split": "train",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "PullUps/v_PullUps_g16_c01.avi",
+    "label": "PullUps",
+    "split": "train",
+    "windows": 4,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g16_c02.avi",
+    "label": "PullUps",
+    "split": "train",
+    "windows": 4,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g16_c03.avi",
+    "label": "PullUps",
+    "split": "train",
+    "windows": 4,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g16_c04.avi",
+    "label": "PullUps",
+    "split": "train",
+    "windows": 5,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g17_c01.avi",
+    "label": "PullUps",
+    "split": "train",
+    "windows": 6,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g17_c02.avi",
+    "label": "PullUps",
+    "split": "train",
+    "windows": 7,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g17_c03.avi",
+    "label": "PullUps",
+    "split": "train",
+    "windows": 8,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g17_c04.avi",
+    "label": "PullUps",
+    "split": "train",
+    "windows": 9,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g18_c01.avi",
+    "label": "PullUps",
+    "split": "val",
+    "windows": 5,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g18_c02.avi",
+    "label": "PullUps",
+    "split": "val",
+    "windows": 6,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g18_c03.avi",
+    "label": "PullUps",
+    "split": "val",
+    "windows": 5,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g18_c04.avi",
+    "label": "PullUps",
+    "split": "val",
+    "windows": 6,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g19_c01.avi",
+    "label": "PullUps",
+    "split": "train",
+    "windows": 3,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g19_c02.avi",
+    "label": "PullUps",
+    "split": "train",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g19_c03.avi",
+    "label": "PullUps",
+    "split": "train",
+    "windows": 3,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g19_c04.avi",
+    "label": "PullUps",
+    "split": "train",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g20_c01.avi",
+    "label": "PullUps",
+    "split": "train",
+    "windows": 3,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g20_c02.avi",
+    "label": "PullUps",
+    "split": "train",
+    "windows": 5,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g20_c03.avi",
+    "label": "PullUps",
+    "split": "train",
+    "windows": 5,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g20_c04.avi",
+    "label": "PullUps",
+    "split": "train",
+    "windows": 5,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g21_c01.avi",
+    "label": "PullUps",
+    "split": "train",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "PullUps/v_PullUps_g21_c02.avi",
+    "label": "PullUps",
+    "split": "train",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "PullUps/v_PullUps_g21_c03.avi",
+    "label": "PullUps",
+    "split": "train",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "PullUps/v_PullUps_g21_c04.avi",
+    "label": "PullUps",
+    "split": "train",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "PullUps/v_PullUps_g22_c01.avi",
+    "label": "PullUps",
+    "split": "train",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g22_c02.avi",
+    "label": "PullUps",
+    "split": "train",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g22_c03.avi",
+    "label": "PullUps",
+    "split": "train",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g22_c04.avi",
+    "label": "PullUps",
+    "split": "train",
+    "windows": 4,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g23_c01.avi",
+    "label": "PullUps",
+    "split": "val",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g23_c02.avi",
+    "label": "PullUps",
+    "split": "val",
+    "windows": 7,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g23_c03.avi",
+    "label": "PullUps",
+    "split": "val",
+    "windows": 7,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g23_c04.avi",
+    "label": "PullUps",
+    "split": "val",
+    "windows": 7,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g24_c01.avi",
+    "label": "PullUps",
+    "split": "train",
+    "windows": 5,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g24_c02.avi",
+    "label": "PullUps",
+    "split": "train",
+    "windows": 7,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g24_c03.avi",
+    "label": "PullUps",
+    "split": "train",
+    "windows": 7,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g24_c04.avi",
+    "label": "PullUps",
+    "split": "train",
+    "windows": 8,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g25_c01.avi",
+    "label": "PullUps",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g25_c02.avi",
+    "label": "PullUps",
+    "split": "train",
+    "windows": 3,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g25_c03.avi",
+    "label": "PullUps",
+    "split": "train",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "PullUps/v_PullUps_g25_c04.avi",
+    "label": "PullUps",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g08_c01.avi",
+    "label": "PushUps",
+    "split": "train",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g08_c02.avi",
+    "label": "PushUps",
+    "split": "train",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g08_c03.avi",
+    "label": "PushUps",
+    "split": "train",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g08_c04.avi",
+    "label": "PushUps",
+    "split": "train",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g09_c01.avi",
+    "label": "PushUps",
+    "split": "train",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g09_c02.avi",
+    "label": "PushUps",
+    "split": "train",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g09_c03.avi",
+    "label": "PushUps",
+    "split": "train",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g09_c04.avi",
+    "label": "PushUps",
+    "split": "train",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g10_c01.avi",
+    "label": "PushUps",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g10_c02.avi",
+    "label": "PushUps",
+    "split": "train",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "PushUps/v_PushUps_g10_c03.avi",
+    "label": "PushUps",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g10_c04.avi",
+    "label": "PushUps",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g11_c01.avi",
+    "label": "PushUps",
+    "split": "val",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g11_c02.avi",
+    "label": "PushUps",
+    "split": "val",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "PushUps/v_PushUps_g11_c03.avi",
+    "label": "PushUps",
+    "split": "val",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "PushUps/v_PushUps_g11_c04.avi",
+    "label": "PushUps",
+    "split": "val",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g12_c01.avi",
+    "label": "PushUps",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g12_c02.avi",
+    "label": "PushUps",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g12_c03.avi",
+    "label": "PushUps",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g12_c04.avi",
+    "label": "PushUps",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g13_c01.avi",
+    "label": "PushUps",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g13_c02.avi",
+    "label": "PushUps",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g13_c03.avi",
+    "label": "PushUps",
+    "split": "train",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "PushUps/v_PushUps_g13_c04.avi",
+    "label": "PushUps",
+    "split": "train",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "PushUps/v_PushUps_g14_c01.avi",
+    "label": "PushUps",
+    "split": "val",
+    "windows": 3,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g14_c02.avi",
+    "label": "PushUps",
+    "split": "val",
+    "windows": 3,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g14_c03.avi",
+    "label": "PushUps",
+    "split": "val",
+    "windows": 3,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g14_c04.avi",
+    "label": "PushUps",
+    "split": "val",
+    "windows": 3,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g15_c01.avi",
+    "label": "PushUps",
+    "split": "train",
+    "windows": 4,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g15_c02.avi",
+    "label": "PushUps",
+    "split": "train",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g15_c03.avi",
+    "label": "PushUps",
+    "split": "train",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g15_c04.avi",
+    "label": "PushUps",
+    "split": "train",
+    "windows": 3,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g16_c01.avi",
+    "label": "PushUps",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g16_c02.avi",
+    "label": "PushUps",
+    "split": "train",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g16_c03.avi",
+    "label": "PushUps",
+    "split": "train",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "PushUps/v_PushUps_g16_c04.avi",
+    "label": "PushUps",
+    "split": "train",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "PushUps/v_PushUps_g17_c01.avi",
+    "label": "PushUps",
+    "split": "val",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g17_c02.avi",
+    "label": "PushUps",
+    "split": "val",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g17_c03.avi",
+    "label": "PushUps",
+    "split": "val",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g17_c04.avi",
+    "label": "PushUps",
+    "split": "val",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g18_c01.avi",
+    "label": "PushUps",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g18_c02.avi",
+    "label": "PushUps",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g18_c03.avi",
+    "label": "PushUps",
+    "split": "train",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g18_c04.avi",
+    "label": "PushUps",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g19_c01.avi",
+    "label": "PushUps",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g19_c02.avi",
+    "label": "PushUps",
+    "split": "train",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g19_c03.avi",
+    "label": "PushUps",
+    "split": "train",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g19_c04.avi",
+    "label": "PushUps",
+    "split": "train",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g20_c01.avi",
+    "label": "PushUps",
+    "split": "train",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "PushUps/v_PushUps_g20_c02.avi",
+    "label": "PushUps",
+    "split": "train",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "PushUps/v_PushUps_g20_c03.avi",
+    "label": "PushUps",
+    "split": "train",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "PushUps/v_PushUps_g20_c04.avi",
+    "label": "PushUps",
+    "split": "train",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "PushUps/v_PushUps_g21_c01.avi",
+    "label": "PushUps",
+    "split": "train",
+    "windows": 3,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g21_c02.avi",
+    "label": "PushUps",
+    "split": "train",
+    "windows": 8,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g21_c03.avi",
+    "label": "PushUps",
+    "split": "train",
+    "windows": 5,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g21_c04.avi",
+    "label": "PushUps",
+    "split": "train",
+    "windows": 3,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g22_c01.avi",
+    "label": "PushUps",
+    "split": "train",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "PushUps/v_PushUps_g22_c02.avi",
+    "label": "PushUps",
+    "split": "train",
+    "windows": 4,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g22_c03.avi",
+    "label": "PushUps",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g22_c04.avi",
+    "label": "PushUps",
+    "split": "train",
+    "windows": 3,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g23_c01.avi",
+    "label": "PushUps",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g23_c02.avi",
+    "label": "PushUps",
+    "split": "train",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "PushUps/v_PushUps_g23_c03.avi",
+    "label": "PushUps",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g23_c04.avi",
+    "label": "PushUps",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g24_c01.avi",
+    "label": "PushUps",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g24_c02.avi",
+    "label": "PushUps",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g24_c03.avi",
+    "label": "PushUps",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g24_c04.avi",
+    "label": "PushUps",
+    "split": "train",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g25_c01.avi",
+    "label": "PushUps",
+    "split": "val",
+    "windows": 3,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g25_c02.avi",
+    "label": "PushUps",
+    "split": "val",
+    "windows": 4,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g25_c03.avi",
+    "label": "PushUps",
+    "split": "val",
+    "windows": 4,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g25_c04.avi",
+    "label": "PushUps",
+    "split": "val",
+    "windows": 3,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g01_c01.avi",
+    "label": "BodyWeightSquats",
+    "split": "test",
+    "windows": 14,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g01_c02.avi",
+    "label": "BodyWeightSquats",
+    "split": "test",
+    "windows": 13,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g01_c03.avi",
+    "label": "BodyWeightSquats",
+    "split": "test",
+    "windows": 13,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g01_c04.avi",
+    "label": "BodyWeightSquats",
+    "split": "test",
+    "windows": 8,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g02_c01.avi",
+    "label": "BodyWeightSquats",
+    "split": "test",
+    "windows": 3,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g02_c02.avi",
+    "label": "BodyWeightSquats",
+    "split": "test",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g02_c03.avi",
+    "label": "BodyWeightSquats",
+    "split": "test",
+    "windows": 4,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g02_c04.avi",
+    "label": "BodyWeightSquats",
+    "split": "test",
+    "windows": 5,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g03_c01.avi",
+    "label": "BodyWeightSquats",
+    "split": "test",
+    "windows": 5,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g03_c02.avi",
+    "label": "BodyWeightSquats",
+    "split": "test",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g03_c03.avi",
+    "label": "BodyWeightSquats",
+    "split": "test",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g03_c04.avi",
+    "label": "BodyWeightSquats",
+    "split": "test",
+    "windows": 3,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g03_c05.avi",
+    "label": "BodyWeightSquats",
+    "split": "test",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g04_c01.avi",
+    "label": "BodyWeightSquats",
+    "split": "test",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g04_c02.avi",
+    "label": "BodyWeightSquats",
+    "split": "test",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g04_c03.avi",
+    "label": "BodyWeightSquats",
+    "split": "test",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g04_c04.avi",
+    "label": "BodyWeightSquats",
+    "split": "test",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g05_c01.avi",
+    "label": "BodyWeightSquats",
+    "split": "test",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g05_c02.avi",
+    "label": "BodyWeightSquats",
+    "split": "test",
+    "windows": 6,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g05_c03.avi",
+    "label": "BodyWeightSquats",
+    "split": "test",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g05_c04.avi",
+    "label": "BodyWeightSquats",
+    "split": "test",
+    "windows": 14,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g06_c01.avi",
+    "label": "BodyWeightSquats",
+    "split": "test",
+    "windows": 8,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g06_c02.avi",
+    "label": "BodyWeightSquats",
+    "split": "test",
+    "windows": 5,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g06_c03.avi",
+    "label": "BodyWeightSquats",
+    "split": "test",
+    "windows": 7,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g06_c04.avi",
+    "label": "BodyWeightSquats",
+    "split": "test",
+    "windows": 3,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g06_c05.avi",
+    "label": "BodyWeightSquats",
+    "split": "test",
+    "windows": 8,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g07_c01.avi",
+    "label": "BodyWeightSquats",
+    "split": "test",
+    "windows": 5,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g07_c02.avi",
+    "label": "BodyWeightSquats",
+    "split": "test",
+    "windows": 3,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g07_c03.avi",
+    "label": "BodyWeightSquats",
+    "split": "test",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "BodyWeightSquats/v_BodyWeightSquats_g07_c04.avi",
+    "label": "BodyWeightSquats",
+    "split": "test",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g01_c01.avi",
+    "label": "JumpingJack",
+    "split": "test",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g01_c02.avi",
+    "label": "JumpingJack",
+    "split": "test",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g01_c03.avi",
+    "label": "JumpingJack",
+    "split": "test",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g01_c04.avi",
+    "label": "JumpingJack",
+    "split": "test",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g01_c05.avi",
+    "label": "JumpingJack",
+    "split": "test",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g01_c06.avi",
+    "label": "JumpingJack",
+    "split": "test",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g01_c07.avi",
+    "label": "JumpingJack",
+    "split": "test",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g02_c01.avi",
+    "label": "JumpingJack",
+    "split": "test",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g02_c02.avi",
+    "label": "JumpingJack",
+    "split": "test",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g02_c03.avi",
+    "label": "JumpingJack",
+    "split": "test",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g02_c04.avi",
+    "label": "JumpingJack",
+    "split": "test",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g03_c01.avi",
+    "label": "JumpingJack",
+    "split": "test",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g03_c02.avi",
+    "label": "JumpingJack",
+    "split": "test",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g03_c03.avi",
+    "label": "JumpingJack",
+    "split": "test",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g03_c04.avi",
+    "label": "JumpingJack",
+    "split": "test",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g04_c01.avi",
+    "label": "JumpingJack",
+    "split": "test",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g04_c02.avi",
+    "label": "JumpingJack",
+    "split": "test",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g04_c03.avi",
+    "label": "JumpingJack",
+    "split": "test",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g04_c04.avi",
+    "label": "JumpingJack",
+    "split": "test",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g05_c01.avi",
+    "label": "JumpingJack",
+    "split": "test",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g05_c02.avi",
+    "label": "JumpingJack",
+    "split": "test",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g05_c03.avi",
+    "label": "JumpingJack",
+    "split": "test",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g05_c04.avi",
+    "label": "JumpingJack",
+    "split": "test",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g05_c05.avi",
+    "label": "JumpingJack",
+    "split": "test",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g05_c06.avi",
+    "label": "JumpingJack",
+    "split": "test",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g06_c01.avi",
+    "label": "JumpingJack",
+    "split": "test",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g06_c02.avi",
+    "label": "JumpingJack",
+    "split": "test",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g06_c03.avi",
+    "label": "JumpingJack",
+    "split": "test",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g06_c04.avi",
+    "label": "JumpingJack",
+    "split": "test",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g06_c05.avi",
+    "label": "JumpingJack",
+    "split": "test",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g06_c06.avi",
+    "label": "JumpingJack",
+    "split": "test",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g06_c07.avi",
+    "label": "JumpingJack",
+    "split": "test",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g07_c01.avi",
+    "label": "JumpingJack",
+    "split": "test",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g07_c02.avi",
+    "label": "JumpingJack",
+    "split": "test",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g07_c03.avi",
+    "label": "JumpingJack",
+    "split": "test",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g07_c04.avi",
+    "label": "JumpingJack",
+    "split": "test",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "JumpingJack/v_JumpingJack_g07_c05.avi",
+    "label": "JumpingJack",
+    "split": "test",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g01_c01.avi",
+    "label": "PullUps",
+    "split": "test",
+    "windows": 3,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g01_c02.avi",
+    "label": "PullUps",
+    "split": "test",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "PullUps/v_PullUps_g01_c03.avi",
+    "label": "PullUps",
+    "split": "test",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "PullUps/v_PullUps_g01_c04.avi",
+    "label": "PullUps",
+    "split": "test",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "PullUps/v_PullUps_g02_c01.avi",
+    "label": "PullUps",
+    "split": "test",
+    "windows": 3,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g02_c02.avi",
+    "label": "PullUps",
+    "split": "test",
+    "windows": 6,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g02_c03.avi",
+    "label": "PullUps",
+    "split": "test",
+    "windows": 4,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g02_c04.avi",
+    "label": "PullUps",
+    "split": "test",
+    "windows": 6,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g03_c01.avi",
+    "label": "PullUps",
+    "split": "test",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "PullUps/v_PullUps_g03_c02.avi",
+    "label": "PullUps",
+    "split": "test",
+    "windows": 8,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g03_c03.avi",
+    "label": "PullUps",
+    "split": "test",
+    "windows": 8,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g03_c04.avi",
+    "label": "PullUps",
+    "split": "test",
+    "windows": 10,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g04_c01.avi",
+    "label": "PullUps",
+    "split": "test",
+    "windows": 4,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g04_c02.avi",
+    "label": "PullUps",
+    "split": "test",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "PullUps/v_PullUps_g04_c03.avi",
+    "label": "PullUps",
+    "split": "test",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g04_c04.avi",
+    "label": "PullUps",
+    "split": "test",
+    "windows": 4,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g05_c01.avi",
+    "label": "PullUps",
+    "split": "test",
+    "windows": 6,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g05_c02.avi",
+    "label": "PullUps",
+    "split": "test",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g05_c03.avi",
+    "label": "PullUps",
+    "split": "test",
+    "windows": 3,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g05_c04.avi",
+    "label": "PullUps",
+    "split": "test",
+    "windows": 5,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g06_c01.avi",
+    "label": "PullUps",
+    "split": "test",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g06_c02.avi",
+    "label": "PullUps",
+    "split": "test",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g06_c03.avi",
+    "label": "PullUps",
+    "split": "test",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g06_c04.avi",
+    "label": "PullUps",
+    "split": "test",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "PullUps/v_PullUps_g07_c01.avi",
+    "label": "PullUps",
+    "split": "test",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "PullUps/v_PullUps_g07_c02.avi",
+    "label": "PullUps",
+    "split": "test",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "PullUps/v_PullUps_g07_c03.avi",
+    "label": "PullUps",
+    "split": "test",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "PullUps/v_PullUps_g07_c04.avi",
+    "label": "PullUps",
+    "split": "test",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "PushUps/v_PushUps_g01_c01.avi",
+    "label": "PushUps",
+    "split": "test",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "PushUps/v_PushUps_g01_c02.avi",
+    "label": "PushUps",
+    "split": "test",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "PushUps/v_PushUps_g01_c03.avi",
+    "label": "PushUps",
+    "split": "test",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "PushUps/v_PushUps_g01_c04.avi",
+    "label": "PushUps",
+    "split": "test",
+    "windows": 3,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g01_c05.avi",
+    "label": "PushUps",
+    "split": "test",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g02_c01.avi",
+    "label": "PushUps",
+    "split": "test",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g02_c02.avi",
+    "label": "PushUps",
+    "split": "test",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g02_c03.avi",
+    "label": "PushUps",
+    "split": "test",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g02_c04.avi",
+    "label": "PushUps",
+    "split": "test",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g03_c01.avi",
+    "label": "PushUps",
+    "split": "test",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g03_c02.avi",
+    "label": "PushUps",
+    "split": "test",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g03_c03.avi",
+    "label": "PushUps",
+    "split": "test",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g03_c04.avi",
+    "label": "PushUps",
+    "split": "test",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g04_c01.avi",
+    "label": "PushUps",
+    "split": "test",
+    "windows": 3,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g04_c02.avi",
+    "label": "PushUps",
+    "split": "test",
+    "windows": 3,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g04_c03.avi",
+    "label": "PushUps",
+    "split": "test",
+    "windows": 4,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g04_c04.avi",
+    "label": "PushUps",
+    "split": "test",
+    "windows": 5,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g04_c05.avi",
+    "label": "PushUps",
+    "split": "test",
+    "windows": 5,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g05_c01.avi",
+    "label": "PushUps",
+    "split": "test",
+    "windows": 7,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g05_c02.avi",
+    "label": "PushUps",
+    "split": "test",
+    "windows": 7,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g05_c03.avi",
+    "label": "PushUps",
+    "split": "test",
+    "windows": 6,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g05_c04.avi",
+    "label": "PushUps",
+    "split": "test",
+    "windows": 7,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g06_c01.avi",
+    "label": "PushUps",
+    "split": "test",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g06_c02.avi",
+    "label": "PushUps",
+    "split": "test",
+    "windows": 0,
+    "status": "no_pose"
+  },
+  {
+    "source": "PushUps/v_PushUps_g06_c03.avi",
+    "label": "PushUps",
+    "split": "test",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "PushUps/v_PushUps_g06_c04.avi",
+    "label": "PushUps",
+    "split": "test",
+    "windows": 0,
+    "status": "too_short_or_gapped"
+  },
+  {
+    "source": "PushUps/v_PushUps_g07_c01.avi",
+    "label": "PushUps",
+    "split": "test",
+    "windows": 1,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g07_c02.avi",
+    "label": "PushUps",
+    "split": "test",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g07_c03.avi",
+    "label": "PushUps",
+    "split": "test",
+    "windows": 2,
+    "status": "used"
+  },
+  {
+    "source": "PushUps/v_PushUps_g07_c04.avi",
+    "label": "PushUps",
+    "split": "test",
+    "windows": 2,
+    "status": "used"
+  }
+]

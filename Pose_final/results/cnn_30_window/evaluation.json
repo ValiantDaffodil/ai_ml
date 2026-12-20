@@ -1,0 +1,540 @@
+{
+  "metadata": {
+    "fold": 1,
+    "fps": 25.0,
+    "seq_length": 30,
+    "stride": 15,
+    "height_correction": "foot_ground_v1",
+    "smoothing_sigma_ms": 50.0,
+    "architecture": "temporal_cnn_expanded_3conv"
+  },
+  "labels": {
+    "BodyWeightSquats": 0,
+    "JumpingJack": 1,
+    "PullUps": 2,
+    "PushUps": 3
+  },
+  "seed": 42,
+  "epochs": 50,
+  "selection": "window",
+  "best_epoch": 33,
+  "best_score": 0.9805825242718447,
+  "validation_confusion": [
+    [
+      16,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      17,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      16,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      16
+    ]
+  ],
+  "test_confusion": [
+    [
+      26,
+      2,
+      2,
+      0
+    ],
+    [
+      5,
+      28,
+      4,
+      0
+    ],
+    [
+      0,
+      1,
+      21,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      27
+    ]
+  ],
+  "test_predictions": {
+    "BodyWeightSquats/v_BodyWeightSquats_g01_c01.avi": {
+      "truth": 0,
+      "predicted": 0
+    },
+    "BodyWeightSquats/v_BodyWeightSquats_g01_c02.avi": {
+      "truth": 0,
+      "predicted": 0
+    },
+    "BodyWeightSquats/v_BodyWeightSquats_g01_c03.avi": {
+      "truth": 0,
+      "predicted": 0
+    },
+    "BodyWeightSquats/v_BodyWeightSquats_g01_c04.avi": {
+      "truth": 0,
+      "predicted": 0
+    },
+    "BodyWeightSquats/v_BodyWeightSquats_g02_c01.avi": {
+      "truth": 0,
+      "predicted": 0
+    },
+    "BodyWeightSquats/v_BodyWeightSquats_g02_c02.avi": {
+      "truth": 0,
+      "predicted": 0
+    },
+    "BodyWeightSquats/v_BodyWeightSquats_g02_c03.avi": {
+      "truth": 0,
+      "predicted": 0
+    },
+    "BodyWeightSquats/v_BodyWeightSquats_g02_c04.avi": {
+      "truth": 0,
+      "predicted": 0
+    },
+    "BodyWeightSquats/v_BodyWeightSquats_g03_c01.avi": {
+      "truth": 0,
+      "predicted": 0
+    },
+    "BodyWeightSquats/v_BodyWeightSquats_g03_c02.avi": {
+      "truth": 0,
+      "predicted": 0
+    },
+    "BodyWeightSquats/v_BodyWeightSquats_g03_c03.avi": {
+      "truth": 0,
+      "predicted": 0
+    },
+    "BodyWeightSquats/v_BodyWeightSquats_g03_c04.avi": {
+      "truth": 0,
+      "predicted": 1
+    },
+    "BodyWeightSquats/v_BodyWeightSquats_g03_c05.avi": {
+      "truth": 0,
+      "predicted": 1
+    },
+    "BodyWeightSquats/v_BodyWeightSquats_g04_c01.avi": {
+      "truth": 0,
+      "predicted": 0
+    },
+    "BodyWeightSquats/v_BodyWeightSquats_g04_c02.avi": {
+      "truth": 0,
+      "predicted": 0
+    },
+    "BodyWeightSquats/v_BodyWeightSquats_g04_c03.avi": {
+      "truth": 0,
+      "predicted": 2
+    },
+    "BodyWeightSquats/v_BodyWeightSquats_g04_c04.avi": {
+      "truth": 0,
+      "predicted": 0
+    },
+    "BodyWeightSquats/v_BodyWeightSquats_g05_c01.avi": {
+      "truth": 0,
+      "predicted": 0
+    },
+    "BodyWeightSquats/v_BodyWeightSquats_g05_c02.avi": {
+      "truth": 0,
+      "predicted": 0
+    },
+    "BodyWeightSquats/v_BodyWeightSquats_g05_c03.avi": {
+      "truth": 0,
+      "predicted": 0
+    },
+    "BodyWeightSquats/v_BodyWeightSquats_g05_c04.avi": {
+      "truth": 0,
+      "predicted": 0
+    },
+    "BodyWeightSquats/v_BodyWeightSquats_g06_c01.avi": {
+      "truth": 0,
+      "predicted": 0
+    },
+    "BodyWeightSquats/v_BodyWeightSquats_g06_c02.avi": {
+      "truth": 0,
+      "predicted": 0
+    },
+    "BodyWeightSquats/v_BodyWeightSquats_g06_c03.avi": {
+      "truth": 0,
+      "predicted": 0
+    },
+    "BodyWeightSquats/v_BodyWeightSquats_g06_c04.avi": {
+      "truth": 0,
+      "predicted": 0
+    },
+    "BodyWeightSquats/v_BodyWeightSquats_g06_c05.avi": {
+      "truth": 0,
+      "predicted": 2
+    },
+    "BodyWeightSquats/v_BodyWeightSquats_g07_c01.avi": {
+      "truth": 0,
+      "predicted": 0
+    },
+    "BodyWeightSquats/v_BodyWeightSquats_g07_c02.avi": {
+      "truth": 0,
+      "predicted": 0
+    },
+    "BodyWeightSquats/v_BodyWeightSquats_g07_c03.avi": {
+      "truth": 0,
+      "predicted": 0
+    },
+    "BodyWeightSquats/v_BodyWeightSquats_g07_c04.avi": {
+      "truth": 0,
+      "predicted": 0
+    },
+    "JumpingJack/v_JumpingJack_g01_c01.avi": {
+      "truth": 1,
+      "predicted": 1
+    },
+    "JumpingJack/v_JumpingJack_g01_c02.avi": {
+      "truth": 1,
+      "predicted": 1
+    },
+    "JumpingJack/v_JumpingJack_g01_c03.avi": {
+      "truth": 1,
+      "predicted": 1
+    },
+    "JumpingJack/v_JumpingJack_g01_c04.avi": {
+      "truth": 1,
+      "predicted": 1
+    },
+    "JumpingJack/v_JumpingJack_g01_c05.avi": {
+      "truth": 1,
+      "predicted": 1
+    },
+    "JumpingJack/v_JumpingJack_g01_c06.avi": {
+      "truth": 1,
+      "predicted": 1
+    },
+    "JumpingJack/v_JumpingJack_g01_c07.avi": {
+      "truth": 1,
+      "predicted": 1
+    },
+    "JumpingJack/v_JumpingJack_g02_c01.avi": {
+      "truth": 1,
+      "predicted": 1
+    },
+    "JumpingJack/v_JumpingJack_g02_c02.avi": {
+      "truth": 1,
+      "predicted": 1
+    },
+    "JumpingJack/v_JumpingJack_g02_c03.avi": {
+      "truth": 1,
+      "predicted": 1
+    },
+    "JumpingJack/v_JumpingJack_g02_c04.avi": {
+      "truth": 1,
+      "predicted": 1
+    },
+    "JumpingJack/v_JumpingJack_g03_c01.avi": {
+      "truth": 1,
+      "predicted": 1
+    },
+    "JumpingJack/v_JumpingJack_g03_c02.avi": {
+      "truth": 1,
+      "predicted": 1
+    },
+    "JumpingJack/v_JumpingJack_g03_c03.avi": {
+      "truth": 1,
+      "predicted": 1
+    },
+    "JumpingJack/v_JumpingJack_g03_c04.avi": {
+      "truth": 1,
+      "predicted": 1
+    },
+    "JumpingJack/v_JumpingJack_g04_c01.avi": {
+      "truth": 1,
+      "predicted": 2
+    },
+    "JumpingJack/v_JumpingJack_g04_c02.avi": {
+      "truth": 1,
+      "predicted": 2
+    },
+    "JumpingJack/v_JumpingJack_g04_c03.avi": {
+      "truth": 1,
+      "predicted": 1
+    },
+    "JumpingJack/v_JumpingJack_g04_c04.avi": {
+      "truth": 1,
+      "predicted": 2
+    },
+    "JumpingJack/v_JumpingJack_g05_c01.avi": {
+      "truth": 1,
+      "predicted": 1
+    },
+    "JumpingJack/v_JumpingJack_g05_c02.avi": {
+      "truth": 1,
+      "predicted": 1
+    },
+    "JumpingJack/v_JumpingJack_g05_c03.avi": {
+      "truth": 1,
+      "predicted": 1
+    },
+    "JumpingJack/v_JumpingJack_g05_c04.avi": {
+      "truth": 1,
+      "predicted": 1
+    },
+    "JumpingJack/v_JumpingJack_g05_c05.avi": {
+      "truth": 1,
+      "predicted": 1
+    },
+    "JumpingJack/v_JumpingJack_g05_c06.avi": {
+      "truth": 1,
+      "predicted": 2
+    },
+    "JumpingJack/v_JumpingJack_g06_c01.avi": {
+      "truth": 1,
+      "predicted": 0
+    },
+    "JumpingJack/v_JumpingJack_g06_c02.avi": {
+      "truth": 1,
+      "predicted": 0
+    },
+    "JumpingJack/v_JumpingJack_g06_c03.avi": {
+      "truth": 1,
+      "predicted": 1
+    },
+    "JumpingJack/v_JumpingJack_g06_c04.avi": {
+      "truth": 1,
+      "predicted": 0
+    },
+    "JumpingJack/v_JumpingJack_g06_c05.avi": {
+      "truth": 1,
+      "predicted": 1
+    },
+    "JumpingJack/v_JumpingJack_g06_c06.avi": {
+      "truth": 1,
+      "predicted": 0
+    },
+    "JumpingJack/v_JumpingJack_g06_c07.avi": {
+      "truth": 1,
+      "predicted": 0
+    },
+    "JumpingJack/v_JumpingJack_g07_c01.avi": {
+      "truth": 1,
+      "predicted": 1
+    },
+    "JumpingJack/v_JumpingJack_g07_c02.avi": {
+      "truth": 1,
+      "predicted": 1
+    },
+    "JumpingJack/v_JumpingJack_g07_c03.avi": {
+      "truth": 1,
+      "predicted": 1
+    },
+    "JumpingJack/v_JumpingJack_g07_c04.avi": {
+      "truth": 1,
+      "predicted": 1
+    },
+    "JumpingJack/v_JumpingJack_g07_c05.avi": {
+      "truth": 1,
+      "predicted": 1
+    },
+    "PullUps/v_PullUps_g01_c01.avi": {
+      "truth": 2,
+      "predicted": 2
+    },
+    "PullUps/v_PullUps_g02_c01.avi": {
+      "truth": 2,
+      "predicted": 2
+    },
+    "PullUps/v_PullUps_g02_c02.avi": {
+      "truth": 2,
+      "predicted": 2
+    },
+    "PullUps/v_PullUps_g02_c03.avi": {
+      "truth": 2,
+      "predicted": 2
+    },
+    "PullUps/v_PullUps_g02_c04.avi": {
+      "truth": 2,
+      "predicted": 2
+    },
+    "PullUps/v_PullUps_g03_c01.avi": {
+      "truth": 2,
+      "predicted": 2
+    },
+    "PullUps/v_PullUps_g03_c02.avi": {
+      "truth": 2,
+      "predicted": 2
+    },
+    "PullUps/v_PullUps_g03_c03.avi": {
+      "truth": 2,
+      "predicted": 2
+    },
+    "PullUps/v_PullUps_g03_c04.avi": {
+      "truth": 2,
+      "predicted": 2
+    },
+    "PullUps/v_PullUps_g04_c01.avi": {
+      "truth": 2,
+      "predicted": 2
+    },
+    "PullUps/v_PullUps_g04_c02.avi": {
+      "truth": 2,
+      "predicted": 1
+    },
+    "PullUps/v_PullUps_g04_c03.avi": {
+      "truth": 2,
+      "predicted": 2
+    },
+    "PullUps/v_PullUps_g04_c04.avi": {
+      "truth": 2,
+      "predicted": 2
+    },
+    "PullUps/v_PullUps_g05_c01.avi": {
+      "truth": 2,
+      "predicted": 2
+    },
+    "PullUps/v_PullUps_g05_c02.avi": {
+      "truth": 2,
+      "predicted": 2
+    },
+    "PullUps/v_PullUps_g05_c03.avi": {
+      "truth": 2,
+      "predicted": 2
+    },
+    "PullUps/v_PullUps_g05_c04.avi": {
+      "truth": 2,
+      "predicted": 2
+    },
+    "PullUps/v_PullUps_g06_c01.avi": {
+      "truth": 2,
+      "predicted": 2
+    },
+    "PullUps/v_PullUps_g06_c02.avi": {
+      "truth": 2,
+      "predicted": 2
+    },
+    "PullUps/v_PullUps_g06_c03.avi": {
+      "truth": 2,
+      "predicted": 2
+    },
+    "PullUps/v_PullUps_g06_c04.avi": {
+      "truth": 2,
+      "predicted": 2
+    },
+    "PullUps/v_PullUps_g07_c02.avi": {
+      "truth": 2,
+      "predicted": 2
+    },
+    "PushUps/v_PushUps_g01_c01.avi": {
+      "truth": 3,
+      "predicted": 3
+    },
+    "PushUps/v_PushUps_g01_c02.avi": {
+      "truth": 3,
+      "predicted": 3
+    },
+    "PushUps/v_PushUps_g01_c03.avi": {
+      "truth": 3,
+      "predicted": 3
+    },
+    "PushUps/v_PushUps_g01_c04.avi": {
+      "truth": 3,
+      "predicted": 3
+    },
+    "PushUps/v_PushUps_g01_c05.avi": {
+      "truth": 3,
+      "predicted": 3
+    },
+    "PushUps/v_PushUps_g02_c01.avi": {
+      "truth": 3,
+      "predicted": 3
+    },
+    "PushUps/v_PushUps_g02_c02.avi": {
+      "truth": 3,
+      "predicted": 3
+    },
+    "PushUps/v_PushUps_g02_c03.avi": {
+      "truth": 3,
+      "predicted": 3
+    },
+    "PushUps/v_PushUps_g02_c04.avi": {
+      "truth": 3,
+      "predicted": 3
+    },
+    "PushUps/v_PushUps_g03_c01.avi": {
+      "truth": 3,
+      "predicted": 3
+    },
+    "PushUps/v_PushUps_g03_c02.avi": {
+      "truth": 3,
+      "predicted": 3
+    },
+    "PushUps/v_PushUps_g03_c03.avi": {
+      "truth": 3,
+      "predicted": 3
+    },
+    "PushUps/v_PushUps_g03_c04.avi": {
+      "truth": 3,
+      "predicted": 3
+    },
+    "PushUps/v_PushUps_g04_c01.avi": {
+      "truth": 3,
+      "predicted": 3
+    },
+    "PushUps/v_PushUps_g04_c02.avi": {
+      "truth": 3,
+      "predicted": 3
+    },
+    "PushUps/v_PushUps_g04_c03.avi": {
+      "truth": 3,
+      "predicted": 3
+    },
+    "PushUps/v_PushUps_g04_c04.avi": {
+      "truth": 3,
+      "predicted": 3
+    },
+    "PushUps/v_PushUps_g04_c05.avi": {
+      "truth": 3,
+      "predicted": 3
+    },
+    "PushUps/v_PushUps_g05_c01.avi": {
+      "truth": 3,
+      "predicted": 3
+    },
+    "PushUps/v_PushUps_g05_c02.avi": {
+      "truth": 3,
+      "predicted": 3
+    },
+    "PushUps/v_PushUps_g05_c03.avi": {
+      "truth": 3,
+      "predicted": 3
+    },
+    "PushUps/v_PushUps_g05_c04.avi": {
+      "truth": 3,
+      "predicted": 3
+    },
+    "PushUps/v_PushUps_g06_c01.avi": {
+      "truth": 3,
+      "predicted": 3
+    },
+    "PushUps/v_PushUps_g07_c01.avi": {
+      "truth": 3,
+      "predicted": 3
+    },
+    "PushUps/v_PushUps_g07_c02.avi": {
+      "truth": 3,
+      "predicted": 3
+    },
+    "PushUps/v_PushUps_g07_c03.avi": {
+      "truth": 3,
+      "predicted": 3
+    },
+    "PushUps/v_PushUps_g07_c04.avi": {
+      "truth": 3,
+      "predicted": 3
+    }
+  }
+}
